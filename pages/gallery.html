@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Klass Haitian Kompa Band</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'haiti-red': '#D71518',
+                        'haiti-blue': '#00209F',
+                        'gold': '#FFD700',
+                    },
+                    fontFamily: {
+                        'display': ['Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-link { @apply hover:text-yellow-400 transition-colors px-3 py-2 text-sm font-medium; }
+        .btn-primary { @apply bg-yellow-400 text-black px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors; }
+        .gallery-item { @apply aspect-square bg-gradient-to-br rounded-lg flex items-center justify-center hover:transform hover:scale-105 transition-all duration-300 cursor-pointer relative overflow-hidden; }
+        .gallery-overlay { @apply absolute inset-0 bg-black/0 hover:bg-black/40 transition-colors flex items-center justify-center; }
+    </style>
+</head>
+<body class="bg-black text-white" x-data="gallery()">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-sm border-b border-yellow-400/20" x-data="{ open: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-display font-bold text-yellow-400">KLASS</a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="about.html" class="nav-link">About</a>
+                        <a href="music.html" class="nav-link">Music</a>
+                        <a href="tour.html" class="nav-link">Tour</a>
+                        <a href="gallery.html" class="nav-link text-yellow-400">Gallery</a>
+                        <a href="booking.html" class="nav-link">Booking</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button @click="open = !open" class="text-yellow-400 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div x-show="open" x-transition class="md:hidden bg-black/95 backdrop-blur-sm">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block nav-link">Home</a>
+                <a href="about.html" class="block nav-link">About</a>
+                <a href="music.html" class="block nav-link">Music</a>
+                <a href="tour.html" class="block nav-link">Tour</a>
+                <a href="gallery.html" class="block nav-link text-yellow-400">Gallery</a>
+                <a href="booking.html" class="block nav-link">Booking</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 bg-gradient-to-br from-blue-900 via-black to-red-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-7xl font-display font-bold text-yellow-400 mb-6">Gallery</h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-8">
+                    Witness the energy, passion, and joy of Klass through our collection of concert photos and behind-the-scenes moments
+                </p>
+                <div class="flex items-center justify-center space-x-4 text-gray-300">
+                    <div class="flex items-center">
+                        <i class="fas fa-camera text-yellow-400 mr-2"></i>
+                        <span>500+ Photos</span>
+                    </div>
+                    <span>•</span>
+                    <div class="flex items-center">
+                        <i class="fas fa-music text-yellow-400 mr-2"></i>
+                        <span>50+ Concerts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <section class="py-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button @click="activeFilter = 'all'" 
+                        :class="activeFilter === 'all' ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'"
+                        class="px-6 py-2 rounded-lg font-semibold transition-colors">
+                    All Photos
+                </button>
+                <button @click="activeFilter = 'concerts'" 
+                        :class="activeFilter === 'concerts' ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'"
+                        class="px-6 py-2 rounded-lg font-semibold transition-colors">
+                    Live Concerts
+                </button>
+                <button @click="activeFilter = 'backstage'" 
+                        :class="activeFilter === 'backstage' ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'"
+                        class="px-6 py-2 rounded-lg font-semibold transition-colors">
+                    Behind the Scenes
+                </button>
+                <button @click="activeFilter = 'fans'" 
+                        :class="activeFilter === 'fans' ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'"
+                        class="px-6 py-2 rounded-lg font-semibold transition-colors">
+                    With Fans
+                </button>
+                <button @click="activeFilter = 'studio'" 
+                        :class="activeFilter === 'studio' ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'"
+                        class="px-6 py-2 rounded-lg font-semibold transition-colors">
+                    Studio Sessions
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Photo Section -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Featured Moment</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="aspect-4/3 bg-gradient-to-br from-red-900 via-yellow-400 to-blue-900 rounded-lg flex items-center justify-center shadow-2xl">
+                        <div class="text-center">
+                            <i class="fas fa-camera text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">Miami Carnival 2024</p>
+                            <p class="text-gray-200">Main Stage Performance</p>
+                        </div>
+                    </div>
+                    <!-- View button overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity bg-black/50 rounded-lg cursor-pointer" @click="openLightbox('featured')">
+                        <i class="fas fa-expand text-4xl text-yellow-400"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-display font-bold text-yellow-400 mb-6">Electric Night in Miami</h3>
+                    <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                        One of our most memorable performances at Miami Carnival 2024, where over 25,000 fans danced to authentic Haitian kompa under the stars. The energy was absolutely electric as we performed our greatest hits alongside new material.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-calendar text-yellow-400 mr-3"></i>
+                            <span>October 15, 2024</span>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-map-marker-alt text-yellow-400 mr-3"></i>
+                            <span>Bayfront Park, Miami, FL</span>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-users text-yellow-400 mr-3"></i>
+                            <span>25,000+ attendees</span>
+                        </div>
+                    </div>
+                    
+                    <a href="tour.html" class="btn-primary">View Upcoming Shows</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Grid -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Photo Collection</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Click on any photo to view it in full size</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Concert Photos -->
+                <template x-for="(photo, index) in filteredPhotos" :key="index">
+                    <div class="gallery-item" 
+                         :class="photo.gradient" 
+                         @click="openLightbox(index)"
+                         x-show="activeFilter === 'all' || activeFilter === photo.category"
+                         x-transition>
+                        <div class="text-center">
+                            <i :class="photo.icon" class="text-3xl text-white mb-2"></i>
+                            <p class="text-white font-semibold text-sm" x-text="photo.title"></p>
+                        </div>
+                        <div class="gallery-overlay">
+                            <i class="fas fa-expand text-2xl text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button @click="loadMore()" class="btn-primary" x-show="!allLoaded">
+                    Load More Photos
+                </button>
+                <p x-show="allLoaded" class="text-gray-400">All photos loaded</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Gallery Section -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Video Highlights</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Experience our performances through these video highlights</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Video 1 -->
+                <div class="group cursor-pointer" @click="openVideo('miami-highlight')">
+                    <div class="aspect-video bg-gradient-to-br from-red-900 to-yellow-400 rounded-lg flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-play-circle text-6xl text-white group-hover:scale-110 transition-transform"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="bg-black/70 rounded px-3 py-1">
+                                <p class="text-white font-bold text-sm">Miami Carnival Highlights</p>
+                                <p class="text-gray-300 text-xs">3:45</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video 2 -->
+                <div class="group cursor-pointer" @click="openVideo('backstage')">
+                    <div class="aspect-video bg-gradient-to-br from-blue-900 to-red-900 rounded-lg flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-play-circle text-6xl text-white group-hover:scale-110 transition-transform"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="bg-black/70 rounded px-3 py-1">
+                                <p class="text-white font-bold text-sm">Behind the Scenes</p>
+                                <p class="text-gray-300 text-xs">5:12</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video 3 -->
+                <div class="group cursor-pointer" @click="openVideo('studio-session')">
+                    <div class="aspect-video bg-gradient-to-br from-yellow-400 to-blue-900 rounded-lg flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-play-circle text-6xl text-white group-hover:scale-110 transition-transform"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="bg-black/70 rounded px-3 py-1">
+                                <p class="text-white font-bold text-sm">Studio Session</p>
+                                <p class="text-gray-300 text-xs">2:28</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fan Photos Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Share Your Moments</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Tag us on social media @klassband to be featured in our gallery!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="bg-black p-8 rounded-lg border border-yellow-400/20">
+                    <i class="fab fa-instagram text-4xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Instagram</h3>
+                    <p class="text-gray-400 mb-4">Share your concert photos and videos</p>
+                    <a href="#" class="text-yellow-400 font-semibold">@klassband</a>
+                </div>
+                
+                <div class="bg-black p-8 rounded-lg border border-yellow-400/20">
+                    <i class="fab fa-facebook text-4xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Facebook</h3>
+                    <p class="text-gray-400 mb-4">Join our community and share memories</p>
+                    <a href="#" class="text-yellow-400 font-semibold">Klass Band Official</a>
+                </div>
+                
+                <div class="bg-black p-8 rounded-lg border border-yellow-400/20">
+                    <i class="fab fa-tiktok text-4xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">TikTok</h3>
+                    <p class="text-gray-400 mb-4">Dance videos and quick highlights</p>
+                    <a href="#" class="text-yellow-400 font-semibold">@klassband</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div x-show="lightboxOpen" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+         @click="closeLightbox()"
+         @keydown.escape="closeLightbox()">
+        
+        <div class="relative max-w-4xl max-h-full" @click.stop>
+            <button @click="closeLightbox()" class="absolute top-4 right-4 text-white hover:text-yellow-400 text-2xl z-10">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="bg-gradient-to-br from-red-900 via-yellow-400 to-blue-900 rounded-lg p-8 text-center">
+                <i class="fas fa-camera text-8xl text-white mb-4"></i>
+                <h3 class="text-2xl font-bold text-white mb-2" x-text="currentPhoto.title"></h3>
+                <p class="text-gray-200" x-text="currentPhoto.description"></p>
+            </div>
+            
+            <!-- Navigation arrows -->
+            <button @click="previousPhoto()" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-yellow-400 text-3xl">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button @click="nextPhoto()" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-yellow-400 text-3xl">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-yellow-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-display font-bold text-yellow-400 mb-4">KLASS</h3>
+                    <p class="text-gray-400 mb-6">Bringing the authentic sound of Haitian kompa to the world.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-spotify text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-tiktok text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-yellow-400 mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-yellow-400 transition-colors">About</a></li>
+                        <li><a href="music.html" class="hover:text-yellow-400 transition-colors">Music</a></li>
+                        <li><a href="tour.html" class="hover:text-yellow-400 transition-colors">Tour Dates</a></li>
+                        <li><a href="gallery.html" class="hover:text-yellow-400 transition-colors">Gallery</a></li>
+                        <li><a href="booking.html" class="hover:text-yellow-400 transition-colors">Booking</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-yellow-400 mb-4">Stay Connected</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates on new music and tour dates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-l-lg focus:border-yellow-400 focus:outline-none text-white">
+                        <button class="bg-yellow-400 text-black px-6 py-2 rounded-r-lg font-semibold hover:bg-yellow-300 transition-colors">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-yellow-400/20 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Klass. All rights reserved. Made with ❤️ for Haitian music.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function gallery() {
+            return {
+                activeFilter: 'all',
+                lightboxOpen: false,
+                currentPhotoIndex: 0,
+                allLoaded: false,
+                
+                photos: [
+                    { title: 'Miami Stage Performance', category: 'concerts', icon: 'fas fa-microphone', gradient: 'from-red-900 to-yellow-400', description: 'Electrifying performance at Miami Carnival 2024' },
+                    { title: 'Backstage Preparation', category: 'backstage', icon: 'fas fa-cog', gradient: 'from-blue-900 to-red-900', description: 'Getting ready before the big show' },
+                    { title: 'Fan Meet & Greet', category: 'fans', icon: 'fas fa-heart', gradient: 'from-yellow-400 to-blue-900', description: 'Meeting our amazing fans after the concert' },
+                    { title: 'Recording Session', category: 'studio', icon: 'fas fa-record-vinyl', gradient: 'from-red-900 to-blue-900', description: 'Working on our latest album in the studio' },
+                    { title: 'Live Guitar Solo', category: 'concerts', icon: 'fas fa-guitar', gradient: 'from-yellow-400 to-red-900', description: 'Incredible guitar solo during our hit song' },
+                    { title: 'Sound Check', category: 'backstage', icon: 'fas fa-volume-up', gradient: 'from-blue-900 to-yellow-400', description: 'Final sound check before showtime' },
+                    { title: 'Crowd Dancing', category: 'concerts', icon: 'fas fa-users', gradient: 'from-red-900 to-yellow-400', description: 'The crowd losing themselves to the kompa rhythm' },
+                    { title: 'Band Portrait', category: 'backstage', icon: 'fas fa-camera', gradient: 'from-yellow-400 to-blue-900', description: 'Professional band portrait session' },
+                    { title: 'Drum Performance', category: 'concerts', icon: 'fas fa-drum', gradient: 'from-blue-900 to-red-900', description: 'Powerful drumming that drives the kompa beat' },
+                    { title: 'Fan Selfies', category: 'fans', icon: 'fas fa-mobile-alt', gradient: 'from-red-900 to-yellow-400', description: 'Taking selfies with fans after the show' },
+                    { title: 'Mixing Board', category: 'studio', icon: 'fas fa-sliders-h', gradient: 'from-yellow-400 to-red-900', description: 'Fine-tuning our sound in the recording studio' },
+                    { title: 'Stage Lights', category: 'concerts', icon: 'fas fa-lightbulb', gradient: 'from-blue-900 to-yellow-400', description: 'Dramatic stage lighting during our performance' }
+                ],
+                
+                get filteredPhotos() {
+                    if (this.activeFilter === 'all') {
+                        return this.photos;
+                    }
+                    return this.photos.filter(photo => photo.category === this.activeFilter);
+                },
+                
+                get currentPhoto() {
+                    return this.photos[this.currentPhotoIndex] || {};
+                },
+                
+                openLightbox(index) {
+                    if (index === 'featured') {
+                        this.currentPhotoIndex = 0;
+                    } else {
+                        this.currentPhotoIndex = index;
+                    }
+                    this.lightboxOpen = true;
+                    document.body.classList.add('overflow-hidden');
+                },
+                
+                closeLightbox() {
+                    this.lightboxOpen = false;
+                    document.body.classList.remove('overflow-hidden');
+                },
+                
+                nextPhoto() {
+                    this.currentPhotoIndex = (this.currentPhotoIndex + 1) % this.photos.length;
+                },
+                
+                previousPhoto() {
+                    this.currentPhotoIndex = this.currentPhotoIndex === 0 ? this.photos.length - 1 : this.currentPhotoIndex - 1;
+                },
+                
+                loadMore() {
+                    // Simulate loading more photos
+                    setTimeout(() => {
+                        this.allLoaded = true;
+                    }, 1000);
+                },
+                
+                openVideo(videoId) {
+                    // Placeholder for video functionality
+                    alert('Video player would open here for: ' + videoId);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

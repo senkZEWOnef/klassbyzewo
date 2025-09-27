@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music - Klass Haitian Kompa Band</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'haiti-red': '#D71518',
+                        'haiti-blue': '#00209F',
+                        'gold': '#FFD700',
+                    },
+                    fontFamily: {
+                        'display': ['Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-link { @apply hover:text-yellow-400 transition-colors px-3 py-2 text-sm font-medium; }
+        .btn-primary { @apply bg-yellow-400 text-black px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors; }
+        .album-card { @apply bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300 border border-transparent hover:border-yellow-400/30; }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-sm border-b border-yellow-400/20" x-data="{ open: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-display font-bold text-yellow-400">KLASS</a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="about.html" class="nav-link">About</a>
+                        <a href="music.html" class="nav-link text-yellow-400">Music</a>
+                        <a href="tour.html" class="nav-link">Tour</a>
+                        <a href="gallery.html" class="nav-link">Gallery</a>
+                        <a href="booking.html" class="nav-link">Booking</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button @click="open = !open" class="text-yellow-400 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div x-show="open" x-transition class="md:hidden bg-black/95 backdrop-blur-sm">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block nav-link">Home</a>
+                <a href="about.html" class="block nav-link">About</a>
+                <a href="music.html" class="block nav-link text-yellow-400">Music</a>
+                <a href="tour.html" class="block nav-link">Tour</a>
+                <a href="gallery.html" class="block nav-link">Gallery</a>
+                <a href="booking.html" class="block nav-link">Booking</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 bg-gradient-to-br from-blue-900 via-black to-red-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-7xl font-display font-bold text-yellow-400 mb-6">Our Music</h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
+                    Discover the authentic sound of Haitian kompa through our albums, singles, and live recordings
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Album Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Latest Release</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="aspect-square bg-gradient-to-br from-red-900 via-yellow-400 to-blue-900 rounded-lg flex items-center justify-center shadow-2xl">
+                        <div class="text-center">
+                            <i class="fas fa-play text-6xl text-white mb-4"></i>
+                            <p class="text-white font-bold text-xl">Newest Album 2024</p>
+                        </div>
+                    </div>
+                    <!-- Play button overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity bg-black/50 rounded-lg cursor-pointer">
+                        <i class="fas fa-play-circle text-6xl text-yellow-400"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-display font-bold text-yellow-400 mb-6">Rhythm of the Heart</h3>
+                    <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                        Our latest album captures the essence of modern kompa while honoring traditional Haitian rhythms. 
+                        Featuring 12 original tracks that tell stories of love, culture, and the unbreakable spirit of Haiti.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-calendar text-yellow-400 mr-3"></i>
+                            <span>Released: October 2024</span>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-music text-yellow-400 mr-3"></i>
+                            <span>12 Tracks • 45 Minutes</span>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-record-vinyl text-yellow-400 mr-3"></i>
+                            <span>Genre: Kompa, World Music</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Streaming Links -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <a href="#" class="bg-green-600 hover:bg-green-500 text-white px-4 py-3 rounded-lg text-center transition-colors">
+                            <i class="fab fa-spotify text-xl mb-1 block"></i>
+                            <span class="text-sm">Spotify</span>
+                        </a>
+                        <a href="#" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-3 rounded-lg text-center transition-colors">
+                            <i class="fab fa-apple text-xl mb-1 block"></i>
+                            <span class="text-sm">Apple Music</span>
+                        </a>
+                        <a href="#" class="bg-red-600 hover:bg-red-500 text-white px-4 py-3 rounded-lg text-center transition-colors">
+                            <i class="fab fa-youtube text-xl mb-1 block"></i>
+                            <span class="text-sm">YouTube</span>
+                        </a>
+                        <a href="#" class="bg-orange-600 hover:bg-orange-500 text-white px-4 py-3 rounded-lg text-center transition-colors">
+                            <i class="fab fa-amazon text-xl mb-1 block"></i>
+                            <span class="text-sm">Amazon</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Albums & Singles Section -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Discography</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Explore our complete collection of albums, singles, and collaborations</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Album 1 -->
+                <div class="album-card">
+                    <div class="aspect-square bg-gradient-to-br from-red-900 to-yellow-400 flex items-center justify-center relative group">
+                        <i class="fas fa-play text-4xl text-white"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <i class="fas fa-play-circle text-5xl text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-yellow-400">Rhythm of the Heart</h3>
+                        <p class="text-gray-400 mb-2">Latest Album • 2024</p>
+                        <p class="text-gray-500 text-sm mb-4">12 tracks of pure kompa magic</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-green-400 hover:text-green-300"><i class="fab fa-spotify text-lg"></i></a>
+                            <a href="#" class="text-red-400 hover:text-red-300"><i class="fab fa-youtube text-lg"></i></a>
+                            <a href="#" class="text-blue-400 hover:text-blue-300"><i class="fab fa-apple text-lg"></i></a>
+                            <a href="#" class="text-orange-400 hover:text-orange-300"><i class="fab fa-amazon text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Album 2 -->
+                <div class="album-card">
+                    <div class="aspect-square bg-gradient-to-br from-blue-900 to-red-900 flex items-center justify-center relative group">
+                        <i class="fas fa-play text-4xl text-white"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <i class="fas fa-play-circle text-5xl text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-yellow-400">Live in Port-au-Prince</h3>
+                        <p class="text-gray-400 mb-2">Live Album • 2023</p>
+                        <p class="text-gray-500 text-sm mb-4">Recorded live at the National Theatre</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-green-400 hover:text-green-300"><i class="fab fa-spotify text-lg"></i></a>
+                            <a href="#" class="text-red-400 hover:text-red-300"><i class="fab fa-youtube text-lg"></i></a>
+                            <a href="#" class="text-blue-400 hover:text-blue-300"><i class="fab fa-apple text-lg"></i></a>
+                            <a href="#" class="text-orange-400 hover:text-orange-300"><i class="fab fa-amazon text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Album 3 -->
+                <div class="album-card">
+                    <div class="aspect-square bg-gradient-to-br from-yellow-400 to-blue-900 flex items-center justify-center relative group">
+                        <i class="fas fa-play text-4xl text-white"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <i class="fas fa-play-circle text-5xl text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-yellow-400">Golden Memories</h3>
+                        <p class="text-gray-400 mb-2">Studio Album • 2022</p>
+                        <p class="text-gray-500 text-sm mb-4">A tribute to classic kompa</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-green-400 hover:text-green-300"><i class="fab fa-spotify text-lg"></i></a>
+                            <a href="#" class="text-red-400 hover:text-red-300"><i class="fab fa-youtube text-lg"></i></a>
+                            <a href="#" class="text-blue-400 hover:text-blue-300"><i class="fab fa-apple text-lg"></i></a>
+                            <a href="#" class="text-orange-400 hover:text-orange-300"><i class="fab fa-amazon text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Album 4 -->
+                <div class="album-card">
+                    <div class="aspect-square bg-gradient-to-br from-red-900 to-blue-900 flex items-center justify-center relative group">
+                        <i class="fas fa-play text-4xl text-white"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <i class="fas fa-play-circle text-5xl text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-yellow-400">Island Vibes</h3>
+                        <p class="text-gray-400 mb-2">Studio Album • 2021</p>
+                        <p class="text-gray-500 text-sm mb-4">Modern kompa with island flavor</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-green-400 hover:text-green-300"><i class="fab fa-spotify text-lg"></i></a>
+                            <a href="#" class="text-red-400 hover:text-red-300"><i class="fab fa-youtube text-lg"></i></a>
+                            <a href="#" class="text-blue-400 hover:text-blue-300"><i class="fab fa-apple text-lg"></i></a>
+                            <a href="#" class="text-orange-400 hover:text-orange-300"><i class="fab fa-amazon text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Single 1 -->
+                <div class="album-card">
+                    <div class="aspect-square bg-gradient-to-br from-yellow-400 to-red-900 flex items-center justify-center relative group">
+                        <i class="fas fa-music text-4xl text-white"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <i class="fas fa-play-circle text-5xl text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-yellow-400">Summer Nights</h3>
+                        <p class="text-gray-400 mb-2">Single • 2024</p>
+                        <p class="text-gray-500 text-sm mb-4">Perfect for dancing under the stars</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-green-400 hover:text-green-300"><i class="fab fa-spotify text-lg"></i></a>
+                            <a href="#" class="text-red-400 hover:text-red-300"><i class="fab fa-youtube text-lg"></i></a>
+                            <a href="#" class="text-blue-400 hover:text-blue-300"><i class="fab fa-apple text-lg"></i></a>
+                            <a href="#" class="text-orange-400 hover:text-orange-300"><i class="fab fa-amazon text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Greatest Hits -->
+                <div class="album-card">
+                    <div class="aspect-square bg-gradient-to-br from-blue-900 to-yellow-400 flex items-center justify-center relative group">
+                        <i class="fas fa-crown text-4xl text-white"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                            <i class="fas fa-play-circle text-5xl text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-yellow-400">Greatest Hits</h3>
+                        <p class="text-gray-400 mb-2">Compilation • 2020</p>
+                        <p class="text-gray-500 text-sm mb-4">The best of Klass through the years</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="text-green-400 hover:text-green-300"><i class="fab fa-spotify text-lg"></i></a>
+                            <a href="#" class="text-red-400 hover:text-red-300"><i class="fab fa-youtube text-lg"></i></a>
+                            <a href="#" class="text-blue-400 hover:text-blue-300"><i class="fab fa-apple text-lg"></i></a>
+                            <a href="#" class="text-orange-400 hover:text-orange-300"><i class="fab fa-amazon text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tracks Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Popular Tracks</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Our most loved songs that capture the hearts of kompa fans worldwide</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="bg-black p-6 rounded-lg border border-yellow-400/20 hover:border-yellow-400/50 transition-colors flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-900 to-yellow-400 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-play text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-yellow-400">Kè Kontan</h3>
+                            <p class="text-gray-400">Happy Heart • Rhythm of the Heart Album</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-400">4:23</div>
+                </div>
+                
+                <div class="bg-black p-6 rounded-lg border border-yellow-400/20 hover:border-yellow-400/50 transition-colors flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-900 to-red-900 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-play text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-yellow-400">Lanmou Yon Bagay</h3>
+                            <p class="text-gray-400">Love is Something • Golden Memories Album</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-400">3:45</div>
+                </div>
+                
+                <div class="bg-black p-6 rounded-lg border border-yellow-400/20 hover:border-yellow-400/50 transition-colors flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-blue-900 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-play text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-yellow-400">Danse Konpa</h3>
+                            <p class="text-gray-400">Dance Kompa • Island Vibes Album</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-400">5:12</div>
+                </div>
+                
+                <div class="bg-black p-6 rounded-lg border border-yellow-400/20 hover:border-yellow-400/50 transition-colors flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-900 to-blue-900 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-play text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-yellow-400">Solèy Leve</h3>
+                            <p class="text-gray-400">Sunrise • Live in Port-au-Prince Album</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-400">6:34</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Videos Section -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Music Videos</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Watch our latest music videos and live performances</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group cursor-pointer">
+                    <div class="aspect-video bg-gradient-to-br from-red-900 to-yellow-400 rounded-lg flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-play-circle text-6xl text-white group-hover:scale-110 transition-transform"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
+                    </div>
+                    <h3 class="text-lg font-bold text-yellow-400 mt-4">Kè Kontan - Official Music Video</h3>
+                    <p class="text-gray-400">2.3M views • 2 months ago</p>
+                </div>
+                
+                <div class="group cursor-pointer">
+                    <div class="aspect-video bg-gradient-to-br from-blue-900 to-red-900 rounded-lg flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-play-circle text-6xl text-white group-hover:scale-110 transition-transform"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
+                    </div>
+                    <h3 class="text-lg font-bold text-yellow-400 mt-4">Live at Miami Carnival</h3>
+                    <p class="text-gray-400">890K views • 6 months ago</p>
+                </div>
+                
+                <div class="group cursor-pointer">
+                    <div class="aspect-video bg-gradient-to-br from-yellow-400 to-blue-900 rounded-lg flex items-center justify-center relative overflow-hidden">
+                        <i class="fas fa-play-circle text-6xl text-white group-hover:scale-110 transition-transform"></i>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
+                    </div>
+                    <h3 class="text-lg font-bold text-yellow-400 mt-4">Behind the Scenes: Recording</h3>
+                    <p class="text-gray-400">456K views • 8 months ago</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-gradient-to-r from-blue-900 via-black to-red-900">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-display font-bold text-yellow-400 mb-6">Ready to Experience Our Music Live?</h2>
+            <p class="text-xl text-gray-300 mb-8">Join us at our next performance or book us for your special event.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tour.html" class="btn-primary">View Tour Dates</a>
+                <a href="booking.html" class="bg-transparent border-2 border-yellow-400 text-yellow-400 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 hover:text-black transition-colors">Book Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-yellow-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-display font-bold text-yellow-400 mb-4">KLASS</h3>
+                    <p class="text-gray-400 mb-6">Bringing the authentic sound of Haitian kompa to the world.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-spotify text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-tiktok text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-yellow-400 mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-yellow-400 transition-colors">About</a></li>
+                        <li><a href="music.html" class="hover:text-yellow-400 transition-colors">Music</a></li>
+                        <li><a href="tour.html" class="hover:text-yellow-400 transition-colors">Tour Dates</a></li>
+                        <li><a href="gallery.html" class="hover:text-yellow-400 transition-colors">Gallery</a></li>
+                        <li><a href="booking.html" class="hover:text-yellow-400 transition-colors">Booking</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-yellow-400 mb-4">Stay Connected</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates on new music and tour dates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-l-lg focus:border-yellow-400 focus:outline-none text-white">
+                        <button class="bg-yellow-400 text-black px-6 py-2 rounded-r-lg font-semibold hover:bg-yellow-300 transition-colors">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-yellow-400/20 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Klass. All rights reserved. Made with ❤️ for Haitian music.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

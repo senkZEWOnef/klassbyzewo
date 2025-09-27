@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Klass Official Merchandise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'haiti-red': '#D71518',
+                        'haiti-blue': '#00209F',
+                        'gold': '#FFD700',
+                    },
+                    fontFamily: {
+                        'display': ['Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-link { @apply hover:text-yellow-400 transition-colors px-3 py-2 text-sm font-medium; }
+        .btn-primary { @apply bg-yellow-400 text-black px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors; }
+        .product-card { @apply bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300 border border-transparent hover:border-yellow-400/30; }
+        .size-option { @apply w-10 h-10 border-2 border-gray-600 rounded-lg flex items-center justify-center text-sm font-medium cursor-pointer hover:border-yellow-400 transition-colors; }
+        .size-option.selected { @apply border-yellow-400 bg-yellow-400 text-black; }
+    </style>
+</head>
+<body class="bg-black text-white" x-data="shop()">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-sm border-b border-yellow-400/20" x-data="{ open: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-display font-bold text-yellow-400">KLASS</a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="about.html" class="nav-link">About</a>
+                        <a href="music.html" class="nav-link">Music</a>
+                        <a href="tour.html" class="nav-link">Tour</a>
+                        <a href="gallery.html" class="nav-link">Gallery</a>
+                        <a href="shop.html" class="nav-link text-yellow-400">Shop</a>
+                        <a href="booking.html" class="nav-link">Booking</a>
+                    </div>
+                </div>
+                
+                <!-- Cart Icon -->
+                <div class="flex items-center space-x-4">
+                    <button @click="showCart = true" class="relative p-2 text-yellow-400 hover:text-white">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span x-show="cartItems.length > 0" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" x-text="cartItems.length"></span>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden">
+                        <button @click="open = !open" class="text-yellow-400 hover:text-white">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div x-show="open" x-transition class="md:hidden bg-black/95 backdrop-blur-sm">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block nav-link">Home</a>
+                <a href="about.html" class="block nav-link">About</a>
+                <a href="music.html" class="block nav-link">Music</a>
+                <a href="tour.html" class="block nav-link">Tour</a>
+                <a href="gallery.html" class="block nav-link">Gallery</a>
+                <a href="shop.html" class="block nav-link text-yellow-400">Shop</a>
+                <a href="booking.html" class="block nav-link">Booking</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 bg-gradient-to-br from-blue-900 via-black to-red-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-7xl font-display font-bold text-yellow-400 mb-6">Official Shop</h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-8">
+                    Show your love for Klass with our exclusive merchandise collection
+                </p>
+                <div class="flex items-center justify-center space-x-4 text-gray-300">
+                    <div class="flex items-center">
+                        <i class="fas fa-shipping-fast text-yellow-400 mr-2"></i>
+                        <span>Free Shipping Over $75</span>
+                    </div>
+                    <span>•</span>
+                    <div class="flex items-center">
+                        <i class="fas fa-shield-alt text-yellow-400 mr-2"></i>
+                        <span>Secure Checkout</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section class="py-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button @click="categoryFilter = 'all'" 
+                        :class="categoryFilter === 'all' ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'"
+                        class="px-6 py-2 rounded-lg font-semibold transition-colors">
+                    All Products
+                </button>
+                <button @click="categoryFilter = 'apparel'" 
+                        :class="categoryFilter === 'apparel' ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'"
+                        class="px-6 py-2 rounded-lg font-semibold transition-colors">
+                    Apparel
+                </button>
+                <button @click="categoryFilter = 'accessories'" 
+                        :class="categoryFilter === 'accessories' ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'"
+                        class="px-6 py-2 rounded-lg font-semibold transition-colors">
+                    Accessories
+                </button>
+                <button @click="categoryFilter = 'music'" 
+                        :class="categoryFilter === 'music' ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-gray-300 hover:bg-gray-700'"
+                        class="px-6 py-2 rounded-lg font-semibold transition-colors">
+                    Music
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <template x-for="product in filteredProducts" :key="product.id">
+                    <div class="product-card" x-show="categoryFilter === 'all' || categoryFilter === product.category" x-transition>
+                        <div class="aspect-square bg-gradient-to-br from-red-900 to-yellow-400 flex items-center justify-center relative overflow-hidden">
+                            <i :class="product.icon" class="text-6xl text-white"></i>
+                            <div class="absolute top-4 right-4">
+                                <span x-show="product.featured" class="bg-red-500 text-white px-2 py-1 text-xs rounded-full">Featured</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-yellow-400 mb-2" x-text="product.name"></h3>
+                            <p class="text-gray-400 mb-4 text-sm" x-text="product.description"></p>
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <span class="text-2xl font-bold text-white">$<span x-text="product.price"></span></span>
+                                    <span x-show="product.originalPrice" class="text-gray-500 line-through ml-2">$<span x-text="product.originalPrice"></span></span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400"></i>
+                                    <span class="text-sm text-gray-400 ml-1" x-text="product.rating"></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Size Selection (for apparel) -->
+                            <div x-show="product.category === 'apparel'" class="mb-4">
+                                <p class="text-sm text-gray-400 mb-2">Size:</p>
+                                <div class="flex space-x-2">
+                                    <template x-for="size in ['XS', 'S', 'M', 'L', 'XL', 'XXL']">
+                                        <button class="size-option" 
+                                                @click="product.selectedSize = size"
+                                                :class="product.selectedSize === size ? 'selected' : ''"
+                                                x-text="size"></button>
+                                    </template>
+                                </div>
+                            </div>
+                            
+                            <!-- Color Selection -->
+                            <div x-show="product.colors && product.colors.length > 0" class="mb-4">
+                                <p class="text-sm text-gray-400 mb-2">Color:</p>
+                                <div class="flex space-x-2">
+                                    <template x-for="color in product.colors">
+                                        <button class="w-6 h-6 rounded-full border-2 border-gray-600 hover:border-yellow-400"
+                                                :style="'background-color: ' + color.value"
+                                                @click="product.selectedColor = color"
+                                                :class="product.selectedColor?.name === color.name ? 'border-yellow-400' : ''"></button>
+                                    </template>
+                                </div>
+                            </div>
+                            
+                            <button @click="addToCart(product)" 
+                                    class="w-full bg-yellow-400 text-black py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div x-show="showCart" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="transform translate-x-full"
+         x-transition:enter-end="transform translate-x-0"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="transform translate-x-0"
+         x-transition:leave-end="transform translate-x-full"
+         class="fixed inset-y-0 right-0 z-50 w-96 bg-gray-900 border-l border-gray-700 shadow-xl">
+        
+        <!-- Cart Header -->
+        <div class="flex items-center justify-between p-6 border-b border-gray-700">
+            <h3 class="text-xl font-bold text-yellow-400">Shopping Cart</h3>
+            <button @click="showCart = false" class="text-gray-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items -->
+        <div class="flex-1 overflow-y-auto p-6">
+            <div x-show="cartItems.length === 0" class="text-center text-gray-400 py-8">
+                <i class="fas fa-shopping-cart text-4xl mb-4"></i>
+                <p>Your cart is empty</p>
+            </div>
+            
+            <div class="space-y-4">
+                <template x-for="item in cartItems" :key="item.cartId">
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <div class="flex items-start justify-between mb-2">
+                            <h4 class="font-semibold text-white" x-text="item.name"></h4>
+                            <button @click="removeFromCart(item.cartId)" class="text-red-400 hover:text-red-300">
+                                <i class="fas fa-trash text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="text-sm text-gray-400 mb-2">
+                            <span x-show="item.selectedSize">Size: <span x-text="item.selectedSize"></span> | </span>
+                            <span x-show="item.selectedColor">Color: <span x-text="item.selectedColor?.name"></span></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <button @click="updateQuantity(item.cartId, item.quantity - 1)" class="w-8 h-8 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-gray-600">
+                                    <i class="fas fa-minus text-xs"></i>
+                                </button>
+                                <span class="w-8 text-center" x-text="item.quantity"></span>
+                                <button @click="updateQuantity(item.cartId, item.quantity + 1)" class="w-8 h-8 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-gray-600">
+                                    <i class="fas fa-plus text-xs"></i>
+                                </button>
+                            </div>
+                            <span class="font-bold text-yellow-400">$<span x-text="(item.price * item.quantity).toFixed(2)"></span></span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+        
+        <!-- Cart Footer -->
+        <div x-show="cartItems.length > 0" class="border-t border-gray-700 p-6">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-lg font-bold">Total:</span>
+                <span class="text-2xl font-bold text-yellow-400">$<span x-text="cartTotal.toFixed(2)"></span></span>
+            </div>
+            <button @click="checkout()" class="w-full btn-primary">
+                <i class="fas fa-credit-card mr-2"></i>Secure Checkout
+            </button>
+            <p class="text-xs text-gray-400 mt-2 text-center">Powered by Stripe • SSL Encrypted</p>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div x-show="showCart" @click="showCart = false" class="fixed inset-0 bg-black/50 z-40"></div>
+
+    <!-- Checkout Success Modal -->
+    <div x-show="showSuccess" 
+         x-transition
+         class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+        <div class="bg-gray-900 rounded-lg p-8 max-w-md w-full text-center border border-yellow-400/20">
+            <i class="fas fa-check-circle text-6xl text-green-400 mb-4"></i>
+            <h3 class="text-2xl font-bold text-yellow-400 mb-4">Order Successful!</h3>
+            <p class="text-gray-300 mb-4">Thank you for your purchase! You'll receive a confirmation email shortly.</p>
+            <button @click="showSuccess = false; cartItems = []; showCart = false" class="btn-primary">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-yellow-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-display font-bold text-yellow-400 mb-4">KLASS</h3>
+                    <p class="text-gray-400 mb-6">Official merchandise from Haiti's premier kompa band.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-yellow-400 mb-4">Customer Service</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-yellow-400 transition-colors">Shipping Info</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition-colors">Returns & Exchanges</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition-colors">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-yellow-400 mb-4">Policies</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-yellow-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition-colors">Refund Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-yellow-400 mb-4">Secure Payment</h4>
+                    <div class="flex space-x-2 mb-4">
+                        <i class="fab fa-cc-visa text-2xl text-gray-400"></i>
+                        <i class="fab fa-cc-mastercard text-2xl text-gray-400"></i>
+                        <i class="fab fa-cc-amex text-2xl text-gray-400"></i>
+                        <i class="fab fa-cc-paypal text-2xl text-gray-400"></i>
+                    </div>
+                    <p class="text-xs text-gray-400">All payments processed securely through Stripe</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-yellow-400/20 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Klass. All rights reserved. Made with ❤️ for Haitian music.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Stripe (replace with your publishable key)
+        const stripe = Stripe('pk_test_51234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'); // Replace with your Stripe publishable key
+        
+        function shop() {
+            return {
+                showCart: false,
+                showSuccess: false,
+                categoryFilter: 'all',
+                cartItems: JSON.parse(localStorage.getItem('klassCart') || '[]'),
+                
+                products: [
+                    {
+                        id: 1,
+                        name: 'Klass Logo T-Shirt',
+                        description: 'Premium cotton t-shirt with official Klass logo',
+                        price: 25.99,
+                        originalPrice: 29.99,
+                        category: 'apparel',
+                        icon: 'fas fa-tshirt',
+                        rating: 4.8,
+                        featured: true,
+                        selectedSize: 'M',
+                        colors: [
+                            { name: 'Black', value: '#000000' },
+                            { name: 'White', value: '#FFFFFF' },
+                            { name: 'Gold', value: '#FFD700' }
+                        ],
+                        selectedColor: { name: 'Black', value: '#000000' }
+                    },
+                    {
+                        id: 2,
+                        name: 'Haitian Flag Hoodie',
+                        description: 'Cozy hoodie featuring Haiti flag colors',
+                        price: 45.99,
+                        category: 'apparel',
+                        icon: 'fas fa-wind',
+                        rating: 4.9,
+                        featured: true,
+                        selectedSize: 'L',
+                        colors: [
+                            { name: 'Navy', value: '#00209F' },
+                            { name: 'Black', value: '#000000' }
+                        ],
+                        selectedColor: { name: 'Navy', value: '#00209F' }
+                    },
+                    {
+                        id: 3,
+                        name: 'Kompa Baseball Cap',
+                        description: 'Adjustable cap with embroidered Klass logo',
+                        price: 19.99,
+                        category: 'accessories',
+                        icon: 'fas fa-hat-cowboy',
+                        rating: 4.6,
+                        colors: [
+                            { name: 'Black', value: '#000000' },
+                            { name: 'Red', value: '#D71518' },
+                            { name: 'Gold', value: '#FFD700' }
+                        ],
+                        selectedColor: { name: 'Black', value: '#000000' }
+                    },
+                    {
+                        id: 4,
+                        name: 'Latest Album CD',
+                        description: 'Physical copy of "Rhythm of the Heart" album',
+                        price: 15.99,
+                        category: 'music',
+                        icon: 'fas fa-compact-disc',
+                        rating: 5.0
+                    },
+                    {
+                        id: 5,
+                        name: 'Klass Tote Bag',
+                        description: 'Eco-friendly canvas tote with band artwork',
+                        price: 12.99,
+                        category: 'accessories',
+                        icon: 'fas fa-shopping-bag',
+                        rating: 4.4,
+                        colors: [
+                            { name: 'Natural', value: '#F5F5DC' },
+                            { name: 'Black', value: '#000000' }
+                        ],
+                        selectedColor: { name: 'Natural', value: '#F5F5DC' }
+                    },
+                    {
+                        id: 6,
+                        name: 'Long Sleeve Band Tee',
+                        description: 'Comfortable long sleeve with tour dates',
+                        price: 32.99,
+                        category: 'apparel',
+                        icon: 'fas fa-tshirt',
+                        rating: 4.7,
+                        selectedSize: 'M',
+                        colors: [
+                            { name: 'Black', value: '#000000' },
+                            { name: 'Charcoal', value: '#36454F' }
+                        ],
+                        selectedColor: { name: 'Black', value: '#000000' }
+                    },
+                    {
+                        id: 7,
+                        name: 'Vinyl Record - Greatest Hits',
+                        description: 'Limited edition vinyl pressing',
+                        price: 34.99,
+                        category: 'music',
+                        icon: 'fas fa-record-vinyl',
+                        rating: 4.9,
+                        featured: true
+                    },
+                    {
+                        id: 8,
+                        name: 'Klass Keychain',
+                        description: 'Metal keychain with band logo',
+                        price: 8.99,
+                        category: 'accessories',
+                        icon: 'fas fa-key',
+                        rating: 4.3
+                    }
+                ],
+                
+                get filteredProducts() {
+                    if (this.categoryFilter === 'all') {
+                        return this.products;
+                    }
+                    return this.products.filter(product => product.category === this.categoryFilter);
+                },
+                
+                get cartTotal() {
+                    return this.cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+                },
+                
+                addToCart(product) {
+                    const cartItem = {
+                        cartId: Date.now() + Math.random(),
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        quantity: 1,
+                        selectedSize: product.selectedSize,
+                        selectedColor: product.selectedColor
+                    };
+                    
+                    this.cartItems.push(cartItem);
+                    this.saveCart();
+                    this.showCart = true;
+                },
+                
+                removeFromCart(cartId) {
+                    this.cartItems = this.cartItems.filter(item => item.cartId !== cartId);
+                    this.saveCart();
+                },
+                
+                updateQuantity(cartId, newQuantity) {
+                    if (newQuantity <= 0) {
+                        this.removeFromCart(cartId);
+                        return;
+                    }
+                    
+                    const item = this.cartItems.find(item => item.cartId === cartId);
+                    if (item) {
+                        item.quantity = newQuantity;
+                        this.saveCart();
+                    }
+                },
+                
+                saveCart() {
+                    localStorage.setItem('klassCart', JSON.stringify(this.cartItems));
+                },
+                
+                async checkout() {
+                    if (this.cartItems.length === 0) return;
+                    
+                    // Simulate Stripe checkout
+                    try {
+                        // In a real implementation, you would:
+                        // 1. Send cart data to your backend
+                        // 2. Create a Stripe checkout session
+                        // 3. Redirect to Stripe checkout
+                        
+                        // For demo purposes, we'll simulate a successful payment
+                        setTimeout(() => {
+                            this.showSuccess = true;
+                        }, 1500);
+                        
+                        // Real Stripe integration would look like this:
+                        /*
+                        const response = await fetch('/create-checkout-session', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                items: this.cartItems
+                            }),
+                        });
+                        
+                        const session = await response.json();
+                        
+                        const result = await stripe.redirectToCheckout({
+                            sessionId: session.id,
+                        });
+                        
+                        if (result.error) {
+                            alert(result.error.message);
+                        }
+                        */
+                        
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('There was an error processing your payment. Please try again.');
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

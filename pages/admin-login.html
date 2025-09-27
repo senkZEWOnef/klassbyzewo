@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Klass Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'haiti-red': '#D71518',
+                        'haiti-blue': '#00209F',
+                        'gold': '#FFD700',
+                    },
+                    fontFamily: {
+                        'display': ['Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .input-field { @apply w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:border-yellow-400 focus:outline-none text-white placeholder-gray-400; }
+        .btn-primary { @apply bg-yellow-400 text-black px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors; }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen" x-data="adminLogin()">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-black to-red-900 opacity-50"></div>
+    
+    <!-- Login Container -->
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <!-- Logo Section -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-display font-bold text-yellow-400 mb-2">KLASS</h1>
+                <p class="text-gray-400">Admin Management Portal</p>
+                <div class="w-16 h-1 bg-yellow-400 mx-auto mt-4"></div>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="bg-gray-900 rounded-lg border border-yellow-400/20 p-8 shadow-2xl">
+                <div class="text-center mb-6">
+                    <i class="fas fa-shield-alt text-4xl text-yellow-400 mb-4"></i>
+                    <h2 class="text-2xl font-bold text-yellow-400">Secure Access</h2>
+                    <p class="text-gray-400">Band Management Portal</p>
+                </div>
+                
+                <!-- Error Message -->
+                <div x-show="error" x-transition class="bg-red-900/50 border border-red-500 rounded-lg p-3 mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-red-400 mr-2"></i>
+                        <span class="text-red-300" x-text="error"></span>
+                    </div>
+                </div>
+                
+                <form @submit.prevent="login()" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-yellow-400 mb-2">
+                            <i class="fas fa-user mr-2"></i>Username
+                        </label>
+                        <input type="text" 
+                               x-model="credentials.username" 
+                               class="input-field" 
+                               placeholder="Enter admin username"
+                               required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-yellow-400 mb-2">
+                            <i class="fas fa-lock mr-2"></i>Password
+                        </label>
+                        <div class="relative">
+                            <input :type="showPassword ? 'text' : 'password'" 
+                                   x-model="credentials.password" 
+                                   class="input-field pr-12" 
+                                   placeholder="Enter admin password"
+                                   required>
+                            <button type="button" 
+                                    @click="showPassword = !showPassword"
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-yellow-400">
+                                <i :class="showPassword ? 'fa-eye-slash' : 'fa-eye'" class="fas"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Remember Me -->
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" 
+                                   x-model="rememberMe" 
+                                   class="rounded border-gray-600 bg-gray-800 text-yellow-400 focus:ring-yellow-400 mr-2">
+                            <span class="text-gray-300 text-sm">Remember me</span>
+                        </label>
+                        <a href="#" class="text-yellow-400 hover:text-yellow-300 text-sm">Forgot password?</a>
+                    </div>
+                    
+                    <!-- Login Button -->
+                    <button type="submit" 
+                            :disabled="loading"
+                            :class="loading ? 'opacity-50 cursor-not-allowed' : ''"
+                            class="w-full btn-primary">
+                        <span x-show="!loading" class="flex items-center justify-center">
+                            <i class="fas fa-sign-in-alt mr-2"></i>
+                            Access Admin Panel
+                        </span>
+                        <span x-show="loading" class="flex items-center justify-center">
+                            <i class="fas fa-spinner fa-spin mr-2"></i>
+                            Authenticating...
+                        </span>
+                    </button>
+                </form>
+                
+                <!-- Security Info -->
+                <div class="mt-6 p-4 bg-black/50 rounded-lg border border-gray-700">
+                    <div class="flex items-start">
+                        <i class="fas fa-info-circle text-blue-400 mr-3 mt-0.5"></i>
+                        <div class="text-xs text-gray-400">
+                            <p class="font-semibold text-gray-300 mb-1">Security Notice:</p>
+                            <p>This is a secure administrative area. All login attempts are logged and monitored.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Back to Site -->
+            <div class="text-center mt-6">
+                <a href="index.html" class="text-gray-400 hover:text-yellow-400 text-sm transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Main Site
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Animation -->
+    <div x-show="loginSuccess" 
+         x-transition
+         class="fixed inset-0 z-50 flex items-center justify-center bg-black/80">
+        <div class="bg-gray-900 rounded-lg p-8 text-center border border-yellow-400/20">
+            <i class="fas fa-check-circle text-6xl text-green-400 mb-4"></i>
+            <h3 class="text-2xl font-bold text-yellow-400 mb-2">Welcome Back!</h3>
+            <p class="text-gray-300 mb-4">Redirecting to admin dashboard...</p>
+            <div class="w-48 bg-gray-700 rounded-full h-2 mx-auto">
+                <div class="bg-yellow-400 h-2 rounded-full animate-pulse" style="width: 100%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function adminLogin() {
+            return {
+                credentials: {
+                    username: '',
+                    password: ''
+                },
+                showPassword: false,
+                rememberMe: false,
+                loading: false,
+                error: '',
+                loginSuccess: false,
+                
+                login() {
+                    this.loading = true;
+                    this.error = '';
+                    
+                    // Simulate authentication
+                    setTimeout(() => {
+                        // Check credentials (in real app, this would be server-side)
+                        if (this.credentials.username === 'klassadmin' && this.credentials.password === 'Kompa2024!') {
+                            this.loginSuccess = true;
+                            
+                            // Store admin session
+                            if (this.rememberMe) {
+                                localStorage.setItem('klassAdminAuth', 'true');
+                                localStorage.setItem('klassAdminExpiry', Date.now() + (30 * 24 * 60 * 60 * 1000)); // 30 days
+                            } else {
+                                sessionStorage.setItem('klassAdminAuth', 'true');
+                            }
+                            
+                            // Store login timestamp and user
+                            localStorage.setItem('klassAdminUser', this.credentials.username);
+                            localStorage.setItem('klassAdminLoginTime', Date.now());
+                            
+                            // Log the login attempt
+                            this.logLoginAttempt(true);
+                            
+                            // Redirect to admin dashboard
+                            setTimeout(() => {
+                                window.location.href = 'admin-dashboard.html';
+                            }, 2000);
+                            
+                        } else {
+                            this.error = 'Invalid username or password. Please try again.';
+                            this.logLoginAttempt(false);
+                        }
+                        
+                        this.loading = false;
+                    }, 1500);
+                },
+                
+                logLoginAttempt(success) {
+                    const loginLogs = JSON.parse(localStorage.getItem('klassAdminLogs') || '[]');
+                    loginLogs.push({
+                        timestamp: new Date().toISOString(),
+                        username: this.credentials.username,
+                        success: success,
+                        ip: '127.0.0.1', // In real app, get actual IP
+                        userAgent: navigator.userAgent
+                    });
+                    
+                    // Keep only last 100 login attempts
+                    if (loginLogs.length > 100) {
+                        loginLogs.splice(0, loginLogs.length - 100);
+                    }
+                    
+                    localStorage.setItem('klassAdminLogs', JSON.stringify(loginLogs));
+                },
+                
+                // Check if already logged in
+                init() {
+                    const sessionAuth = sessionStorage.getItem('klassAdminAuth');
+                    const localAuth = localStorage.getItem('klassAdminAuth');
+                    const expiry = localStorage.getItem('klassAdminExpiry');
+                    
+                    if (sessionAuth || (localAuth && expiry && Date.now() < parseInt(expiry))) {
+                        window.location.href = 'admin-dashboard.html';
+                    }
+                }
+            }
+        }
+        
+        // Add some security headers simulation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Disable right-click context menu on admin pages
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+            });
+            
+            // Disable F12, Ctrl+Shift+I, Ctrl+U
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                    (e.ctrlKey && e.key === 'u')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

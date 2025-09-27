@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Dates - Klass Haitian Kompa Band</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'haiti-red': '#D71518',
+                        'haiti-blue': '#00209F',
+                        'gold': '#FFD700',
+                    },
+                    fontFamily: {
+                        'display': ['Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-link { @apply hover:text-yellow-400 transition-colors px-3 py-2 text-sm font-medium; }
+        .btn-primary { @apply bg-yellow-400 text-black px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors; }
+        .tour-card { @apply bg-black border border-yellow-400/20 rounded-lg p-6 hover:border-yellow-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-400/20; }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-sm border-b border-yellow-400/20" x-data="{ open: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-display font-bold text-yellow-400">KLASS</a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="about.html" class="nav-link">About</a>
+                        <a href="music.html" class="nav-link">Music</a>
+                        <a href="tour.html" class="nav-link text-yellow-400">Tour</a>
+                        <a href="gallery.html" class="nav-link">Gallery</a>
+                        <a href="booking.html" class="nav-link">Booking</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button @click="open = !open" class="text-yellow-400 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div x-show="open" x-transition class="md:hidden bg-black/95 backdrop-blur-sm">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block nav-link">Home</a>
+                <a href="about.html" class="block nav-link">About</a>
+                <a href="music.html" class="block nav-link">Music</a>
+                <a href="tour.html" class="block nav-link text-yellow-400">Tour</a>
+                <a href="gallery.html" class="block nav-link">Gallery</a>
+                <a href="booking.html" class="block nav-link">Booking</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 bg-gradient-to-br from-blue-900 via-black to-red-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-7xl font-display font-bold text-yellow-400 mb-6">Live Shows</h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-8">
+                    Experience the magic of Klass live! Join us for unforgettable kompa performances around the world.
+                </p>
+                <div class="flex items-center justify-center space-x-4 text-gray-300">
+                    <div class="flex items-center">
+                        <i class="fas fa-calendar text-yellow-400 mr-2"></i>
+                        <span>20+ Shows Scheduled</span>
+                    </div>
+                    <span>•</span>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt text-yellow-400 mr-2"></i>
+                        <span>5+ Countries</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Shows Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Upcoming Shows</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Don't miss your chance to experience authentic Haitian kompa live!</p>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Tour Date 1 -->
+                <div class="tour-card">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between">
+                        <div class="flex-1 mb-6 lg:mb-0">
+                            <div class="flex flex-col md:flex-row md:items-center gap-6">
+                                <div class="text-center md:text-left">
+                                    <div class="text-3xl font-bold text-yellow-400">DEC</div>
+                                    <div class="text-4xl font-bold text-white">15</div>
+                                    <div class="text-gray-400">2024</div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Miami, FL</h3>
+                                    <p class="text-lg text-white mb-1">Hard Rock Live</p>
+                                    <p class="text-gray-400 mb-2">1 Seminole Way, Hollywood, FL</p>
+                                    <div class="flex items-center text-gray-400">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>8:00 PM • Doors at 7:00 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 lg:ml-6">
+                            <div class="text-center lg:text-right mb-4 lg:mb-0">
+                                <div class="text-sm text-gray-400">Starting at</div>
+                                <div class="text-2xl font-bold text-yellow-400">$45</div>
+                            </div>
+                            <a href="#" class="bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors text-center">
+                                Buy Tickets
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tour Date 2 -->
+                <div class="tour-card">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between">
+                        <div class="flex-1 mb-6 lg:mb-0">
+                            <div class="flex flex-col md:flex-row md:items-center gap-6">
+                                <div class="text-center md:text-left">
+                                    <div class="text-3xl font-bold text-yellow-400">DEC</div>
+                                    <div class="text-4xl font-bold text-white">31</div>
+                                    <div class="text-gray-400">2024</div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Brooklyn, NY</h3>
+                                    <p class="text-lg text-white mb-1">Brooklyn Steel</p>
+                                    <p class="text-gray-400 mb-2">319 Frost St, Brooklyn, NY</p>
+                                    <div class="flex items-center text-gray-400 mb-2">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>9:00 PM • New Year's Eve Special</span>
+                                    </div>
+                                    <div class="inline-block bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                        NYE SPECIAL
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 lg:ml-6">
+                            <div class="text-center lg:text-right mb-4 lg:mb-0">
+                                <div class="text-sm text-gray-400">Starting at</div>
+                                <div class="text-2xl font-bold text-yellow-400">$75</div>
+                            </div>
+                            <a href="#" class="bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors text-center">
+                                Buy Tickets
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tour Date 3 -->
+                <div class="tour-card">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between">
+                        <div class="flex-1 mb-6 lg:mb-0">
+                            <div class="flex flex-col md:flex-row md:items-center gap-6">
+                                <div class="text-center md:text-left">
+                                    <div class="text-3xl font-bold text-yellow-400">JAN</div>
+                                    <div class="text-4xl font-bold text-white">20</div>
+                                    <div class="text-gray-400">2025</div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Boston, MA</h3>
+                                    <p class="text-lg text-white mb-1">House of Blues Boston</p>
+                                    <p class="text-gray-400 mb-2">15 Lansdowne St, Boston, MA</p>
+                                    <div class="flex items-center text-gray-400">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>7:30 PM • Doors at 6:30 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 lg:ml-6">
+                            <div class="text-center lg:text-right mb-4 lg:mb-0">
+                                <div class="text-sm text-gray-400">Starting at</div>
+                                <div class="text-2xl font-bold text-yellow-400">$50</div>
+                            </div>
+                            <a href="#" class="bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors text-center">
+                                Buy Tickets
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tour Date 4 -->
+                <div class="tour-card">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between">
+                        <div class="flex-1 mb-6 lg:mb-0">
+                            <div class="flex flex-col md:flex-row md:items-center gap-6">
+                                <div class="text-center md:text-left">
+                                    <div class="text-3xl font-bold text-yellow-400">FEB</div>
+                                    <div class="text-4xl font-bold text-white">14</div>
+                                    <div class="text-gray-400">2025</div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Port-au-Prince, Haiti</h3>
+                                    <p class="text-lg text-white mb-1">National Theatre of Haiti</p>
+                                    <p class="text-gray-400 mb-2">Rue Capois, Port-au-Prince</p>
+                                    <div class="flex items-center text-gray-400 mb-2">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>8:00 PM • Valentine's Day Special</span>
+                                    </div>
+                                    <div class="inline-block bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                        HOMECOMING SHOW
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 lg:ml-6">
+                            <div class="text-center lg:text-right mb-4 lg:mb-0">
+                                <div class="text-sm text-gray-400">Starting at</div>
+                                <div class="text-2xl font-bold text-yellow-400">$30</div>
+                            </div>
+                            <a href="#" class="bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors text-center">
+                                Buy Tickets
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tour Date 5 -->
+                <div class="tour-card">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between">
+                        <div class="flex-1 mb-6 lg:mb-0">
+                            <div class="flex flex-col md:flex-row md:items-center gap-6">
+                                <div class="text-center md:text-left">
+                                    <div class="text-3xl font-bold text-yellow-400">MAR</div>
+                                    <div class="text-4xl font-bold text-white">15</div>
+                                    <div class="text-gray-400">2025</div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Atlanta, GA</h3>
+                                    <p class="text-lg text-white mb-1">The Tabernacle</p>
+                                    <p class="text-gray-400 mb-2">152 Luckie St NW, Atlanta, GA</p>
+                                    <div class="flex items-center text-gray-400">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>8:30 PM • Doors at 7:30 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 lg:ml-6">
+                            <div class="text-center lg:text-right mb-4 lg:mb-0">
+                                <div class="text-sm text-gray-400">Starting at</div>
+                                <div class="text-2xl font-bold text-yellow-400">$55</div>
+                            </div>
+                            <a href="#" class="bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors text-center">
+                                Buy Tickets
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tour Date 6 -->
+                <div class="tour-card">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between">
+                        <div class="flex-1 mb-6 lg:mb-0">
+                            <div class="flex flex-col md:flex-row md:items-center gap-6">
+                                <div class="text-center md:text-left">
+                                    <div class="text-3xl font-bold text-yellow-400">APR</div>
+                                    <div class="text-4xl font-bold text-white">22</div>
+                                    <div class="text-gray-400">2025</div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Montreal, QC</h3>
+                                    <p class="text-lg text-white mb-1">Place des Arts</p>
+                                    <p class="text-gray-400 mb-2">175 Rue Sainte-Catherine O, Montreal, QC</p>
+                                    <div class="flex items-center text-gray-400">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        <span>8:00 PM • Canadian Debut</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 lg:ml-6">
+                            <div class="text-center lg:text-right mb-4 lg:mb-0">
+                                <div class="text-sm text-gray-400">Starting at</div>
+                                <div class="text-2xl font-bold text-yellow-400">$65</div>
+                            </div>
+                            <a href="#" class="bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors text-center">
+                                Buy Tickets
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Festival Appearances -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Festival Appearances</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Catch us at these amazing festivals celebrating music and culture</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Festival 1 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-transform">
+                    <div class="aspect-video bg-gradient-to-br from-red-900 to-yellow-400 flex items-center justify-center">
+                        <i class="fas fa-music text-4xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-yellow-400 mb-2">Miami Carnival 2025</h3>
+                        <p class="text-gray-400 mb-2">October 10-12, 2025</p>
+                        <p class="text-gray-500 text-sm mb-4">Bayfront Park, Miami, FL</p>
+                        <a href="#" class="text-yellow-400 hover:text-yellow-300 font-semibold">Learn More →</a>
+                    </div>
+                </div>
+                
+                <!-- Festival 2 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-transform">
+                    <div class="aspect-video bg-gradient-to-br from-blue-900 to-red-900 flex items-center justify-center">
+                        <i class="fas fa-globe text-4xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-yellow-400 mb-2">World Music Festival NYC</h3>
+                        <p class="text-gray-400 mb-2">July 15-17, 2025</p>
+                        <p class="text-gray-500 text-sm mb-4">Central Park, New York, NY</p>
+                        <a href="#" class="text-yellow-400 hover:text-yellow-300 font-semibold">Learn More →</a>
+                    </div>
+                </div>
+                
+                <!-- Festival 3 -->
+                <div class="bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-transform">
+                    <div class="aspect-video bg-gradient-to-br from-yellow-400 to-blue-900 flex items-center justify-center">
+                        <i class="fas fa-heart text-4xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-yellow-400 mb-2">Caribbean Heritage Festival</h3>
+                        <p class="text-gray-400 mb-2">August 20-22, 2025</p>
+                        <p class="text-gray-500 text-sm mb-4">Brooklyn, NY</p>
+                        <a href="#" class="text-yellow-400 hover:text-yellow-300 font-semibold">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIP Experience Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-display font-bold text-yellow-400 mb-6">VIP Experience</h2>
+                    <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                        Elevate your concert experience with our exclusive VIP packages. Get closer to the music and the band with special perks designed for our most dedicated fans.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                            <span class="text-gray-300">Premium seating or front stage access</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                            <span class="text-gray-300">Meet & greet with the band</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                            <span class="text-gray-300">Exclusive merchandise package</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                            <span class="text-gray-300">Professional photo opportunity</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-yellow-400 mr-3"></i>
+                            <span class="text-gray-300">Complimentary drinks and appetizers</span>
+                        </div>
+                    </div>
+                    
+                    <a href="booking.html" class="btn-primary">Inquire About VIP</a>
+                </div>
+                <div class="relative">
+                    <div class="aspect-4/3 bg-gradient-to-br from-yellow-400 to-red-900 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-crown text-8xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Tours Section -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Recent Performances</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">See where we've been spreading the kompa love recently</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-700">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-yellow-400">Orlando, FL - Amway Center</h3>
+                            <p class="text-gray-400">November 10, 2024 • SOLD OUT</p>
+                        </div>
+                        <div class="mt-2 md:mt-0">
+                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm">Completed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-700">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-yellow-400">Chicago, IL - House of Blues</h3>
+                            <p class="text-gray-400">October 25, 2024 • Great Success</p>
+                        </div>
+                        <div class="mt-2 md:mt-0">
+                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm">Completed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 p-6 rounded-lg border border-gray-700">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-yellow-400">Philadelphia, PA - The Fillmore</h3>
+                            <p class="text-gray-400">September 15, 2024 • Amazing Crowd</p>
+                        </div>
+                        <div class="mt-2 md:mt-0">
+                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm">Completed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="py-20 bg-gradient-to-r from-blue-900 via-black to-red-900">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-display font-bold text-yellow-400 mb-6">Never Miss a Show</h2>
+            <p class="text-xl text-gray-300 mb-8">Subscribe to our newsletter and be the first to know about new tour dates, ticket presales, and exclusive offers.</p>
+            <div class="max-w-md mx-auto mb-8">
+                <div class="flex">
+                    <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-3 bg-gray-800 border border-gray-700 rounded-l-lg focus:border-yellow-400 focus:outline-none text-white">
+                    <button class="bg-yellow-400 text-black px-8 py-3 rounded-r-lg font-semibold hover:bg-yellow-300 transition-colors">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="booking.html" class="bg-transparent border-2 border-yellow-400 text-yellow-400 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 hover:text-black transition-colors">Book Private Event</a>
+                <a href="gallery.html" class="bg-transparent border-2 border-yellow-400 text-yellow-400 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 hover:text-black transition-colors">View Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-yellow-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-display font-bold text-yellow-400 mb-4">KLASS</h3>
+                    <p class="text-gray-400 mb-6">Bringing the authentic sound of Haitian kompa to the world.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-spotify text-xl"></i>
+                        </a>
+                        <a href="#" class="text-yellow-400 hover:text-white transition-colors">
+                            <i class="fab fa-tiktok text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-yellow-400 mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-yellow-400 transition-colors">About</a></li>
+                        <li><a href="music.html" class="hover:text-yellow-400 transition-colors">Music</a></li>
+                        <li><a href="tour.html" class="hover:text-yellow-400 transition-colors">Tour Dates</a></li>
+                        <li><a href="gallery.html" class="hover:text-yellow-400 transition-colors">Gallery</a></li>
+                        <li><a href="booking.html" class="hover:text-yellow-400 transition-colors">Booking</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold text-yellow-400 mb-4">Stay Connected</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates on new music and tour dates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-l-lg focus:border-yellow-400 focus:outline-none text-white">
+                        <button class="bg-yellow-400 text-black px-6 py-2 rounded-r-lg font-semibold hover:bg-yellow-300 transition-colors">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-yellow-400/20 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Klass. All rights reserved. Made with ❤️ for Haitian music.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
