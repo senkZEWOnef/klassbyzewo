@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music - Klass Haitian Kompa Band (Spotify Enhanced)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="../src/spotify-integration.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'haiti-red': '#D71518',
+                        'haiti-blue': '#00209F',
+                        'gold': '#FFD700',
+                    },
+                    fontFamily: {
+                        'display': ['Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-link { @apply hover:text-yellow-400 transition-colors px-3 py-2 text-sm font-medium; }
+        .btn-primary { @apply bg-yellow-400 text-black px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors; }
+        .album-card { @apply bg-gray-900 rounded-lg overflow-hidden hover:transform hover:scale-105 transition-all duration-300 border border-transparent hover:border-yellow-400/30; }
+        .loading-skeleton { @apply animate-pulse bg-gray-700 rounded; }
+    </style>
+</head>
+<body class="bg-black text-white" x-data="musicPage()">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-sm border-b border-yellow-400/20" x-data="{ open: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-display font-bold text-yellow-400">KLASS</a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="about.html" class="nav-link">About</a>
+                        <a href="music-enhanced.html" class="nav-link text-yellow-400">Music</a>
+                        <a href="tour.html" class="nav-link">Tour</a>
+                        <a href="gallery.html" class="nav-link">Gallery</a>
+                        <a href="shop.html" class="nav-link">Shop</a>
+                        <a href="booking.html" class="nav-link">Booking</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button @click="open = !open" class="text-yellow-400 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div x-show="open" x-transition class="md:hidden bg-black/95 backdrop-blur-sm">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block nav-link">Home</a>
+                <a href="about.html" class="block nav-link">About</a>
+                <a href="music-enhanced.html" class="block nav-link text-yellow-400">Music</a>
+                <a href="tour.html" class="block nav-link">Tour</a>
+                <a href="gallery.html" class="block nav-link">Gallery</a>
+                <a href="shop.html" class="block nav-link">Shop</a>
+                <a href="booking.html" class="block nav-link">Booking</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 bg-gradient-to-br from-blue-900 via-black to-red-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-7xl font-display font-bold text-yellow-400 mb-6">Our Music</h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-6">
+                    Discover the authentic sound of Haitian kompa through our albums, singles, and live recordings
+                </p>
+                
+                <!-- Spotify Stats (Dynamic) -->
+                <div class="flex items-center justify-center space-x-8 text-gray-300" x-show="spotifyData">
+                    <div class="flex items-center">
+                        <i class="fab fa-spotify text-green-400 mr-2"></i>
+                        <span class="artist-followers" x-text="spotifyData?.artist?.followers?.total ? spotifyData.artist.followers.total.toLocaleString() + ' followers' : 'Loading...'"></span>
+                    </div>
+                    <span>•</span>
+                    <div class="flex items-center">
+                        <i class="fas fa-chart-line text-yellow-400 mr-2"></i>
+                        <span class="artist-popularity" x-text="spotifyData?.artist?.popularity ? 'Popularity: ' + spotifyData.artist.popularity + '/100' : 'Loading...'"></span>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div x-show="!spotifyData && loading" class="flex items-center justify-center space-x-4 text-gray-400">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Loading Spotify data...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Album Section (Dynamic) -->
+    <section class="py-20 bg-gray-900" x-show="spotifyData?.albums?.length > 0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Latest Release</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center" x-data="{ featuredAlbum: spotifyData?.albums?.[0] }">
+                <div class="relative">
+                    <div class="aspect-square rounded-lg overflow-hidden shadow-2xl">
+                        <img :src="featuredAlbum?.images?.[0]?.url || '/assets/default-album.jpg'" 
+                             :alt="featuredAlbum?.name || 'Album Cover'"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- Play button overlay -->
+                    <a :href="featuredAlbum?.external_urls?.spotify" target="_blank" 
+                       class="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity bg-black/50 rounded-lg cursor-pointer">
+                        <i class="fas fa-play-circle text-6xl text-yellow-400"></i>
+                    </a>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-display font-bold text-yellow-400 mb-6" x-text="featuredAlbum?.name || 'Latest Album'"></h3>
+                    <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                        Our latest release captures the essence of modern kompa while honoring traditional Haitian rhythms. 
+                        <span x-text="featuredAlbum?.total_tracks ? 'Featuring ' + featuredAlbum.total_tracks + ' original tracks' : ''"></span>
+                        that tell stories of love, culture, and the unbreakable spirit of Haiti.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-calendar text-yellow-400 mr-3"></i>
+                            <span x-text="featuredAlbum?.release_date ? 'Released: ' + new Date(featuredAlbum.release_date).toLocaleDateString() : 'Release date: TBA'"></span>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-music text-yellow-400 mr-3"></i>
+                            <span x-text="featuredAlbum?.total_tracks ? featuredAlbum.total_tracks + ' Tracks' : 'Track count loading...'"></span>
+                        </div>
+                        <div class="flex items-center text-gray-300">
+                            <i class="fas fa-record-vinyl text-yellow-400 mr-3"></i>
+                            <span x-text="featuredAlbum?.album_type ? featuredAlbum.album_type.charAt(0).toUpperCase() + featuredAlbum.album_type.slice(1) : 'Album Type'"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Streaming Links -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <a :href="featuredAlbum?.external_urls?.spotify" target="_blank" 
+                           class="bg-green-600 hover:bg-green-500 text-white px-4 py-3 rounded-lg text-center transition-colors">
+                            <i class="fab fa-spotify text-xl mb-1 block"></i>
+                            <span class="text-sm">Spotify</span>
+                        </a>
+                        <a href="#" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-3 rounded-lg text-center transition-colors">
+                            <i class="fab fa-apple text-xl mb-1 block"></i>
+                            <span class="text-sm">Apple Music</span>
+                        </a>
+                        <a href="#" class="bg-red-600 hover:bg-red-500 text-white px-4 py-3 rounded-lg text-center transition-colors">
+                            <i class="fab fa-youtube text-xl mb-1 block"></i>
+                            <span class="text-sm">YouTube</span>
+                        </a>
+                        <a href="#" class="bg-orange-600 hover:bg-orange-500 text-white px-4 py-3 rounded-lg text-center transition-colors">
+                            <i class="fab fa-amazon text-xl mb-1 block"></i>
+                            <span class="text-sm">Amazon</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Albums & Singles Section (Dynamic) -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Discography</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Explore our complete collection of albums and singles</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div x-show="loading && !spotifyData" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <template x-for="i in 6">
+                    <div class="album-card">
+                        <div class="aspect-square loading-skeleton"></div>
+                        <div class="p-6">
+                            <div class="loading-skeleton h-6 mb-2"></div>
+                            <div class="loading-skeleton h-4 mb-4 w-3/4"></div>
+                            <div class="flex gap-3">
+                                <div class="loading-skeleton w-8 h-8 rounded"></div>
+                                <div class="loading-skeleton w-8 h-8 rounded"></div>
+                                <div class="loading-skeleton w-8 h-8 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Albums Grid (Dynamic) -->
+            <div x-show="spotifyData?.albums" class="albums-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <template x-for="album in spotifyData?.albums || []" :key="album.id">
+                    <div class="album-card">
+                        <div class="aspect-square relative group">
+                            <img :src="album.images?.[0]?.url || '/assets/default-album.jpg'" 
+                                 :alt="album.name" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                                <a :href="album.external_urls?.spotify" target="_blank" 
+                                   class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <i class="fas fa-play-circle text-5xl text-yellow-400"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-yellow-400" x-text="album.name"></h3>
+                            <p class="text-gray-400 mb-2" x-text="album.album_type + ' • ' + album.release_date?.split('-')[0]"></p>
+                            <p class="text-gray-500 text-sm mb-4" x-text="album.total_tracks + ' tracks'"></p>
+                            <div class="flex gap-3">
+                                <a :href="album.external_urls?.spotify" target="_blank" class="text-green-400 hover:text-green-300">
+                                    <i class="fab fa-spotify text-xl"></i>
+                                </a>
+                                <a href="#" class="text-red-400 hover:text-red-300"><i class="fab fa-youtube text-xl"></i></a>
+                                <a href="#" class="text-blue-400 hover:text-blue-300"><i class="fab fa-apple text-xl"></i></a>
+                                <a href="#" class="text-orange-400 hover:text-orange-300"><i class="fab fa-amazon text-xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tracks Section (Dynamic) -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-yellow-400 mb-4">Popular Tracks</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">Our most loved songs that capture the hearts of kompa fans worldwide</p>
+            </div>
+            
+            <!-- Top Tracks (Dynamic) -->
+            <div class="top-tracks space-y-4">
+                <template x-for="(track, index) in spotifyData?.topTracks?.slice(0, 10) || []" :key="track.id">
+                    <div class="bg-black p-6 rounded-lg border border-yellow-400/20 hover:border-yellow-400/50 transition-colors flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 rounded-lg overflow-hidden mr-4">
+                                <img :src="track.album?.images?.[0]?.url || '/assets/default-track.jpg'" 
+                                     :alt="track.name" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-yellow-400" x-text="track.name"></h3>
+                                <p class="text-gray-400" x-text="track.album?.name || 'Single'"></p>
+                                <p class="text-gray-500 text-sm" x-text="'Popularity: ' + track.popularity + '/100'"></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-gray-400" x-text="Math.floor(track.duration_ms / 60000) + ':' + ((track.duration_ms % 60000) / 1000).toFixed(0).padStart(2, '0')"></span>
+                            <a :href="track.external_urls?.spotify" target="_blank" class="text-green-400 hover:text-green-300">
+                                <i class="fab fa-spotify text-xl"></i>
+                            </a>
+                            <button x-show="track.preview_url" @click="playPreview(track.preview_url)" class="text-yellow-400 hover:text-yellow-300">
+                                <i class="fas fa-play text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- No Data Message -->
+            <div x-show="!loading && (!spotifyData?.topTracks || spotifyData.topTracks.length === 0)" class="text-center py-12">
+                <i class="fas fa-music text-4xl text-gray-600 mb-4"></i>
+                <p class="text-gray-400">Unable to load Spotify data. Please check back later.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-yellow-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-gray-400">
+                <p>&copy; 2024 Klass. All rights reserved. Made with ❤️ for Haitian music.</p>
+                <p class="text-xs mt-2" x-show="spotifyData">Data powered by Spotify • Last updated: <span x-text="new Date(spotifyData?.lastUpdated || Date.now()).toLocaleDateString()"></span></p>
+                <!-- Admin Backdoor -->
+                <div class="mt-4">
+                    <a href="admin-login.html" class="text-gray-500 hover:text-yellow-400 text-lg transition-colors" title="Admin Access">🔐</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function musicPage() {
+            return {
+                spotifyData: null,
+                loading: true,
+                audioPlayer: null,
+
+                async init() {
+                    try {
+                        // Initialize Spotify integration
+                        this.integration = new KlassWebsiteIntegration();
+                        
+                        // Try to load cached data first
+                        const cachedData = this.integration.loadCachedData();
+                        if (cachedData) {
+                            this.spotifyData = cachedData;
+                            this.loading = false;
+                        }
+
+                        // Fetch fresh data
+                        const freshData = await this.integration.getKlassData();
+                        if (freshData) {
+                            this.spotifyData = freshData;
+                        }
+
+                        this.loading = false;
+                    } catch (error) {
+                        console.error('Error initializing music page:', error);
+                        this.loading = false;
+                    }
+                },
+
+                playPreview(previewUrl) {
+                    if (this.audioPlayer) {
+                        this.audioPlayer.pause();
+                    }
+                    
+                    this.audioPlayer = new Audio(previewUrl);
+                    this.audioPlayer.play().catch(error => {
+                        console.error('Error playing preview:', error);
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>

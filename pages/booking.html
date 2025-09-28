@@ -25,9 +25,16 @@
     </script>
     <style>
         .nav-link { @apply hover:text-yellow-400 transition-colors px-3 py-2 text-sm font-medium; }
-        .btn-primary { @apply bg-yellow-400 text-black px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors; }
-        .input-field { @apply w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:border-yellow-400 focus:outline-none text-white placeholder-gray-400; }
-        .select-field { @apply w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:border-yellow-400 focus:outline-none text-white; }
+        .btn-primary { @apply bg-yellow-400 text-black px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition-colors; }
+        .form-input { 
+            @apply w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg focus:border-yellow-400 focus:outline-none text-white placeholder-gray-400 text-sm;
+        }
+        .form-label {
+            @apply block text-sm font-medium text-yellow-400 mb-1;
+        }
+        .form-section {
+            @apply bg-gray-900 p-4 rounded-lg border border-gray-700;
+        }
     </style>
 </head>
 <body class="bg-black text-white" x-data="bookingForm()">
@@ -76,7 +83,7 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="pt-20 pb-16 bg-gradient-to-br from-blue-900 via-black to-red-900">
+    <section class="pt-20 pb-16 bg-gradient-to-br from-gray-900 via-black to-gray-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
             <div class="text-center">
                 <h1 class="text-5xl md:text-7xl font-display font-bold text-yellow-400 mb-6">Book Klass</h1>
@@ -99,228 +106,209 @@
     </section>
 
     <!-- Contact Information Section -->
-    <section class="py-20 bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-16">
+    <section class="py-16 bg-gray-900 relative bg-cover bg-center" style="background-image: url('./classyKlass.jpg');">
+        <div class="absolute inset-0 bg-black/80"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-3 gap-8">
                 <!-- Contact Info -->
                 <div>
-                    <h2 class="text-4xl font-display font-bold text-yellow-400 mb-8">Get In Touch</h2>
-                    <p class="text-gray-300 mb-8 text-lg leading-relaxed">
-                        Ready to add the magic of authentic Haitian kompa to your event? Contact us today to discuss your vision and let us create an unforgettable musical experience.
+                    <h2 class="text-3xl font-display font-bold text-yellow-400 mb-6">Get In Touch</h2>
+                    <p class="text-gray-300 mb-6 text-base">
+                        Ready to add authentic Haitian kompa to your event? Contact us for a quote.
                     </p>
                     
-                    <div class="space-y-6 mb-12">
-                        <div class="flex items-start">
-                            <div class="w-12 h-12 bg-yellow-400 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                                <i class="fas fa-envelope text-black"></i>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-yellow-400 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-envelope text-black text-sm"></i>
                             </div>
                             <div>
-                                <h3 class="text-lg font-bold text-yellow-400 mb-1">Email</h3>
-                                <p class="text-gray-300">booking@klassband.com</p>
-                                <p class="text-gray-400 text-sm">We respond within 24 hours</p>
+                                <p class="text-yellow-400 font-semibold text-sm">booking@klassband.com</p>
+                                <p class="text-gray-400 text-xs">24hr response</p>
                             </div>
                         </div>
                         
-                        <div class="flex items-start">
-                            <div class="w-12 h-12 bg-yellow-400 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                                <i class="fas fa-phone text-black"></i>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-yellow-400 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-phone text-black text-sm"></i>
                             </div>
                             <div>
-                                <h3 class="text-lg font-bold text-yellow-400 mb-1">Phone</h3>
-                                <p class="text-gray-300">+1 (555) 123-KLASS</p>
-                                <p class="text-gray-400 text-sm">Mon-Fri 9AM-6PM EST</p>
+                                <p class="text-yellow-400 font-semibold text-sm">+1 (555) 123-KLASS</p>
+                                <p class="text-gray-400 text-xs">Mon-Fri 9AM-6PM EST</p>
                             </div>
                         </div>
                         
-                        <div class="flex items-start">
-                            <div class="w-12 h-12 bg-yellow-400 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                                <i class="fas fa-map-marker-alt text-black"></i>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-yellow-400 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-map-marker-alt text-black text-sm"></i>
                             </div>
                             <div>
-                                <h3 class="text-lg font-bold text-yellow-400 mb-1">Location</h3>
-                                <p class="text-gray-300">Based in Miami, FL</p>
-                                <p class="text-gray-400 text-sm">Available worldwide</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-start">
-                            <div class="w-12 h-12 bg-yellow-400 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                                <i class="fas fa-clock text-black"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-bold text-yellow-400 mb-1">Response Time</h3>
-                                <p class="text-gray-300">Within 24 hours</p>
-                                <p class="text-gray-400 text-sm">Usually same day</p>
+                                <p class="text-yellow-400 font-semibold text-sm">Miami, FL</p>
+                                <p class="text-gray-400 text-xs">Available worldwide</p>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Social Media -->
                     <div>
-                        <h3 class="text-xl font-bold text-yellow-400 mb-4">Follow Us</h3>
-                        <div class="flex space-x-4">
-                            <a href="#" class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-yellow-400 hover:bg-yellow-400 hover:text-black transition-colors">
-                                <i class="fab fa-facebook text-xl"></i>
+                        <h3 class="text-lg font-bold text-yellow-400 mb-3">Follow Us</h3>
+                        <div class="flex space-x-3">
+                            <a href="https://www.facebook.com/Klassitis" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center text-yellow-400 hover:bg-yellow-400 hover:text-black transition-colors">
+                                <i class="fab fa-facebook text-sm"></i>
                             </a>
-                            <a href="#" class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-yellow-400 hover:bg-yellow-400 hover:text-black transition-colors">
-                                <i class="fab fa-instagram text-xl"></i>
+                            <a href="https://www.instagram.com/klassitis_/" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center text-yellow-400 hover:bg-yellow-400 hover:text-black transition-colors">
+                                <i class="fab fa-instagram text-sm"></i>
                             </a>
-                            <a href="#" class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-yellow-400 hover:bg-yellow-400 hover:text-black transition-colors">
-                                <i class="fab fa-youtube text-xl"></i>
+                            <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center text-yellow-400 hover:bg-yellow-400 hover:text-black transition-colors">
+                                <i class="fab fa-youtube text-sm"></i>
                             </a>
-                            <a href="#" class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-yellow-400 hover:bg-yellow-400 hover:text-black transition-colors">
-                                <i class="fab fa-spotify text-xl"></i>
+                            <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center text-yellow-400 hover:bg-yellow-400 hover:text-black transition-colors">
+                                <i class="fab fa-spotify text-sm"></i>
                             </a>
                         </div>
                     </div>
                 </div>
                 
                 <!-- Booking Form -->
-                <div class="bg-black p-8 rounded-lg border border-yellow-400/20 shadow-2xl">
-                    <div class="text-center mb-8">
-                        <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-red-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-calendar-star text-2xl text-white"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-yellow-400 mb-2">Book Your Event</h3>
-                        <p class="text-gray-400">Fill out the details below and we'll get back to you within 24 hours</p>
+                <div class="lg:col-span-2 bg-gray-800 p-6 rounded-lg border border-gray-700">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-display font-bold text-yellow-400 mb-2">Book Your Event</h3>
+                        <p class="text-gray-300 text-sm">Fill out the form below and we'll get back to you within 24 hours</p>
                     </div>
                     
-                    <!-- Progress Steps -->
-                    <div class="flex items-center justify-center mb-8">
-                        <div class="flex items-center space-x-4">
-                            <div class="flex items-center">
-                                <div class="w-8 h-8 bg-yellow-400 text-black rounded-full flex items-center justify-center text-sm font-bold">1</div>
-                                <span class="ml-2 text-yellow-400 font-medium">Contact Info</span>
-                            </div>
-                            <div class="w-8 h-0.5 bg-gray-600"></div>
-                            <div class="flex items-center">
-                                <div class="w-8 h-8 bg-gray-600 text-gray-400 rounded-full flex items-center justify-center text-sm font-bold">2</div>
-                                <span class="ml-2 text-gray-400 font-medium">Event Details</span>
-                            </div>
-                            <div class="w-8 h-0.5 bg-gray-600"></div>
-                            <div class="flex items-center">
-                                <div class="w-8 h-8 bg-gray-600 text-gray-400 rounded-full flex items-center justify-center text-sm font-bold">3</div>
-                                <span class="ml-2 text-gray-400 font-medium">Submit</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <form @submit.prevent="submitForm()" class="space-y-8">
-                        <!-- Personal Information Section -->
-                        <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700">
-                            <h4 class="text-lg font-bold text-yellow-400 mb-4 flex items-center">
-                                <i class="fas fa-user mr-3"></i>Personal Information
+                    <form @submit.prevent="submitForm()" class="space-y-6">
+                        <!-- Personal Information -->
+                        <div class="form-section">
+                            <h4 class="text-lg font-semibold text-yellow-400 mb-3 flex items-center">
+                                <i class="fas fa-user mr-2"></i>
+                                Contact Information
                             </h4>
-                            <div class="grid md:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-medium text-yellow-400 mb-2">First Name *</label>
-                                <input type="text" x-model="form.firstName" class="input-field" placeholder="John" required>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-yellow-400 mb-2">Last Name *</label>
-                                <input type="text" x-model="form.lastName" class="input-field" placeholder="Doe" required>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-yellow-400 mb-2">Email Address *</label>
-                            <input type="email" x-model="form.email" class="input-field" placeholder="john@example.com" required>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-yellow-400 mb-2">Phone Number *</label>
-                            <input type="tel" x-model="form.phone" class="input-field" placeholder="+1 (555) 123-4567" required>
-                        </div>
-                        
-                        </div>
-                        
-                        <!-- Event Information Section -->
-                        <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700">
-                            <h4 class="text-lg font-bold text-yellow-400 mb-4 flex items-center">
-                                <i class="fas fa-calendar-alt mr-3"></i>Event Details
-                            </h4>
-                            
-                            <div>
-                                <label class="block text-sm font-medium text-yellow-400 mb-2">Event Type *</label>
-                                <select x-model="form.eventType" class="select-field" required>
-                                    <option value="">Select Event Type</option>
-                                    <option value="wedding">Wedding</option>
-                                    <option value="corporate">Corporate Event</option>
-                                    <option value="private-party">Private Party</option>
-                                    <option value="concert">Concert/Festival</option>
-                                    <option value="cultural">Cultural Celebration</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                            
-                            <div class="grid md:grid-cols-2 gap-4 mt-6">
+                            <div class="grid md:grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-sm font-medium text-yellow-400 mb-2">Event Date *</label>
-                                    <input type="date" x-model="form.eventDate" class="input-field" required>
+                                    <label class="form-label">First Name *</label>
+                                    <input type="text" x-model="form.firstName" class="form-input" placeholder="John" required>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-yellow-400 mb-2">Start Time</label>
-                                    <input type="time" x-model="form.startTime" class="input-field">
+                                    <label class="form-label">Last Name *</label>
+                                    <input type="text" x-model="form.lastName" class="form-input" placeholder="Doe" required>
                                 </div>
                             </div>
-                            
-                            <div class="mt-6">
-                                <label class="block text-sm font-medium text-yellow-400 mb-2">Duration</label>
-                                <select x-model="form.duration" class="select-field">
-                                    <option value="">Select Duration</option>
-                                    <option value="1-hour">1 Hour</option>
-                                    <option value="2-hours">2 Hours</option>
-                                    <option value="3-hours">3 Hours</option>
-                                    <option value="4-hours">4+ Hours</option>
-                                    <option value="full-day">Full Day</option>
-                                </select>
-                            </div>
-                            
-                            <div class="mt-6">
-                                <label class="block text-sm font-medium text-yellow-400 mb-2">Expected Guests *</label>
-                                <select x-model="form.guestCount" class="select-field" required>
-                                    <option value="">Select Guest Count</option>
-                                    <option value="under-50">Under 50</option>
-                                    <option value="50-100">50-100</option>
-                                    <option value="100-250">100-250</option>
-                                    <option value="250-500">250-500</option>
-                                    <option value="500-1000">500-1000</option>
-                                    <option value="over-1000">Over 1000</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        </div>
-                        
-                        <!-- Venue Information Section -->
-                        <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700">
-                            <h4 class="text-lg font-bold text-yellow-400 mb-4 flex items-center">
-                                <i class="fas fa-map-marker-alt mr-3"></i>Venue Information
-                            </h4>
-                            
-                            <div>
-                                <label class="block text-sm font-medium text-yellow-400 mb-2">Venue Name</label>
-                                <input type="text" x-model="form.venueName" class="input-field" placeholder="The Grand Ballroom">
-                            </div>
-                            
-                            <div class="mt-6">
-                                <label class="block text-sm font-medium text-yellow-400 mb-2">Address *</label>
-                                <textarea x-model="form.address" rows="3" class="input-field" placeholder="123 Main Street, City, State, ZIP" required></textarea>
-                            </div>
-                            
-                            <div class="grid md:grid-cols-2 gap-4 mt-6">
+                            <div class="grid md:grid-cols-2 gap-3 mt-3">
                                 <div>
-                                    <label class="block text-sm font-medium text-yellow-400 mb-2">Venue Type</label>
-                                    <select x-model="form.venueType" class="select-field">
+                                    <label class="form-label">Email *</label>
+                                    <input type="email" x-model="form.email" class="form-input" placeholder="john@example.com" required>
+                                </div>
+                                <div>
+                                    <label class="form-label">Phone *</label>
+                                    <input type="tel" x-model="form.phone" class="form-input" placeholder="+1 (555) 123-4567" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Event Details -->
+                        <div class="form-section">
+                            <h4 class="text-lg font-semibold text-yellow-400 mb-3 flex items-center">
+                                <i class="fas fa-calendar-alt mr-2"></i>
+                                Event Details
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="form-label">Event Type *</label>
+                                    <select x-model="form.eventType" class="form-input" required>
+                                        <option value="">Select Event Type</option>
+                                        <option value="wedding">Wedding</option>
+                                        <option value="corporate">Corporate Event</option>
+                                        <option value="private-party">Private Party</option>
+                                        <option value="concert">Concert/Festival</option>
+                                        <option value="cultural">Cultural Celebration</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label">Expected Guests *</label>
+                                    <select x-model="form.guestCount" class="form-input" required>
+                                        <option value="">Select Guest Count</option>
+                                        <option value="under-50">Under 50</option>
+                                        <option value="50-100">50-100</option>
+                                        <option value="100-250">100-250</option>
+                                        <option value="250-500">250-500</option>
+                                        <option value="500-1000">500-1000</option>
+                                        <option value="over-1000">Over 1000</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-3 gap-3 mt-3">
+                                <div>
+                                    <label class="form-label">Event Date *</label>
+                                    <input type="date" x-model="form.eventDate" class="form-input" required>
+                                </div>
+                                <div>
+                                    <label class="form-label">Start Time</label>
+                                    <input type="time" x-model="form.startTime" class="form-input">
+                                </div>
+                                <div>
+                                    <label class="form-label">Duration</label>
+                                    <select x-model="form.duration" class="form-input">
+                                        <option value="">Select Duration</option>
+                                        <option value="1-hour">1 Hour</option>
+                                        <option value="2-hours">2 Hours</option>
+                                        <option value="3-hours">3 Hours</option>
+                                        <option value="4-hours">4+ Hours</option>
+                                        <option value="full-day">Full Day</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Venue Information -->
+                        <div class="form-section">
+                            <h4 class="text-lg font-semibold text-yellow-400 mb-3 flex items-center">
+                                <i class="fas fa-map-marker-alt mr-2"></i>
+                                Venue Information
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="form-label">Venue Name</label>
+                                    <input type="text" x-model="form.venueName" class="form-input" placeholder="The Grand Ballroom">
+                                </div>
+                                <div>
+                                    <label class="form-label">Venue Type</label>
+                                    <select x-model="form.venueType" class="form-input">
                                         <option value="">Select Venue Type</option>
                                         <option value="indoor">Indoor</option>
                                         <option value="outdoor">Outdoor</option>
                                         <option value="both">Indoor/Outdoor</option>
                                     </select>
                                 </div>
+                            </div>
+                            <div class="mt-3">
+                                <label class="form-label">Address *</label>
+                                <textarea x-model="form.address" rows="2" class="form-input" placeholder="123 Main Street, City, State, ZIP" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Information -->
+                        <div class="form-section">
+                            <h4 class="text-lg font-semibold text-yellow-400 mb-3 flex items-center">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Additional Information
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-sm font-medium text-yellow-400 mb-2">Stage Available?</label>
-                                    <select x-model="form.stageAvailable" class="select-field">
+                                    <label class="form-label">Budget Range</label>
+                                    <select x-model="form.budgetRange" class="form-input">
+                                        <option value="">Select Budget Range</option>
+                                        <option value="under-5k">Under $5,000</option>
+                                        <option value="5k-10k">$5,000 - $10,000</option>
+                                        <option value="10k-20k">$10,000 - $20,000</option>
+                                        <option value="20k-50k">$20,000 - $50,000</option>
+                                        <option value="over-50k">Over $50,000</option>
+                                        <option value="discuss">Prefer to discuss</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label">Stage Available?</label>
+                                    <select x-model="form.stageAvailable" class="form-input">
                                         <option value="">Select Option</option>
                                         <option value="yes">Yes</option>
                                         <option value="no">No</option>
@@ -328,94 +316,61 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        
-                        </div>
-                        
-                        <!-- Additional Information Section -->
-                        <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700">
-                            <h4 class="text-lg font-bold text-yellow-400 mb-4 flex items-center">
-                                <i class="fas fa-info-circle mr-3"></i>Additional Information
-                            </h4>
-                            
-                            <div>
-                                <label class="block text-sm font-medium text-yellow-400 mb-2">Budget Range</label>
-                                <select x-model="form.budgetRange" class="select-field">
-                                    <option value="">Select Budget Range</option>
-                                    <option value="under-5k">Under $5,000</option>
-                                    <option value="5k-10k">$5,000 - $10,000</option>
-                                    <option value="10k-20k">$10,000 - $20,000</option>
-                                    <option value="20k-50k">$20,000 - $50,000</option>
-                                    <option value="over-50k">Over $50,000</option>
-                                    <option value="discuss">Prefer to discuss</option>
-                                </select>
-                            </div>
-                            
-                            <div class="mt-6">
-                                <label class="block text-sm font-medium text-yellow-400 mb-2">Special Requests</label>
-                                <div class="space-y-2">
-                                    <label class="flex items-center">
-                                        <input type="checkbox" x-model="form.requests" value="sound-system" class="mr-3 rounded border-gray-600 bg-gray-800 text-yellow-400 focus:ring-yellow-400">
-                                        <span class="text-gray-300">Sound system required</span>
+                            <div class="mt-3">
+                                <label class="form-label">Special Requests</label>
+                                <div class="grid grid-cols-2 gap-2 mt-1">
+                                    <label class="flex items-center text-sm">
+                                        <input type="checkbox" x-model="form.requests" value="sound-system" class="mr-2 rounded border-gray-600 bg-gray-800 text-yellow-400 focus:ring-yellow-400">
+                                        <span class="text-gray-300">Sound system</span>
                                     </label>
-                                    <label class="flex items-center">
-                                        <input type="checkbox" x-model="form.requests" value="lighting" class="mr-3 rounded border-gray-600 bg-gray-800 text-yellow-400 focus:ring-yellow-400">
+                                    <label class="flex items-center text-sm">
+                                        <input type="checkbox" x-model="form.requests" value="lighting" class="mr-2 rounded border-gray-600 bg-gray-800 text-yellow-400 focus:ring-yellow-400">
                                         <span class="text-gray-300">Lighting setup</span>
                                     </label>
-                                    <label class="flex items-center">
-                                        <input type="checkbox" x-model="form.requests" value="specific-songs" class="mr-3 rounded border-gray-600 bg-gray-800 text-yellow-400 focus:ring-yellow-400">
-                                        <span class="text-gray-300">Specific song requests</span>
+                                    <label class="flex items-center text-sm">
+                                        <input type="checkbox" x-model="form.requests" value="specific-songs" class="mr-2 rounded border-gray-600 bg-gray-800 text-yellow-400 focus:ring-yellow-400">
+                                        <span class="text-gray-300">Song requests</span>
                                     </label>
-                                    <label class="flex items-center">
-                                        <input type="checkbox" x-model="form.requests" value="meet-greet" class="mr-3 rounded border-gray-600 bg-gray-800 text-yellow-400 focus:ring-yellow-400">
-                                        <span class="text-gray-300">Meet & greet session</span>
+                                    <label class="flex items-center text-sm">
+                                        <input type="checkbox" x-model="form.requests" value="meet-greet" class="mr-2 rounded border-gray-600 bg-gray-800 text-yellow-400 focus:ring-yellow-400">
+                                        <span class="text-gray-300">Meet & greet</span>
                                     </label>
                                 </div>
                             </div>
-                            
-                            <div class="mt-6">
-                                <label class="block text-sm font-medium text-yellow-400 mb-2">Additional Details</label>
-                                <textarea x-model="form.additionalDetails" rows="4" class="input-field" placeholder="Tell us more about your event, special requirements, or any questions you have..."></textarea>
+                            <div class="mt-3">
+                                <label class="form-label">Additional Details</label>
+                                <textarea x-model="form.additionalDetails" rows="3" class="form-input" placeholder="Tell us more about your event, special requirements, or questions..."></textarea>
                             </div>
                         </div>
                         
-                        </div>
-                        
-                        <!-- Submit Section -->
-                        <div class="bg-gradient-to-r from-yellow-400/10 to-red-900/10 p-6 rounded-lg border border-yellow-400/30">
-                            <div class="text-center mb-6">
-                                <h4 class="text-lg font-bold text-yellow-400 mb-2">Ready to Submit?</h4>
-                                <p class="text-gray-400 text-sm">Please review your information before sending</p>
-                            </div>
-                            
+                        <!-- Submit Button -->
+                        <div class="pt-4">
                             <button type="submit" 
                                     :disabled="submitting"
                                     :class="submitting ? 'opacity-50 cursor-not-allowed' : ''"
-                                    class="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-black py-4 rounded-lg font-bold text-lg hover:from-yellow-300 hover:to-yellow-400 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                    class="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-black py-3 rounded-lg font-semibold hover:from-yellow-300 hover:to-yellow-400 transition-colors">
                                 <span x-show="!submitting" class="flex items-center justify-center">
-                                    <i class="fas fa-paper-plane mr-3"></i>
+                                    <i class="fas fa-paper-plane mr-2"></i>
                                     Send Booking Request
                                 </span>
                                 <span x-show="submitting" class="flex items-center justify-center">
-                                    <i class="fas fa-spinner fa-spin mr-3"></i>
+                                    <i class="fas fa-spinner fa-spin mr-2"></i>
                                     Sending Your Request...
                                 </span>
                             </button>
                             
-                            <div class="mt-6 text-center">
-                                <div class="flex items-center justify-center space-x-6 text-sm text-gray-400">
-                                    <div class="flex items-center">
-                                        <i class="fas fa-clock text-yellow-400 mr-2"></i>
-                                        <span>24hr Response</span>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <i class="fas fa-shield-alt text-yellow-400 mr-2"></i>
-                                        <span>Secure & Private</span>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <i class="fas fa-handshake text-yellow-400 mr-2"></i>
-                                        <span>Professional Service</span>
-                                    </div>
+                            <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+                                <div class="bg-gray-900 p-2 rounded border border-gray-600">
+                                    <i class="fas fa-clock text-yellow-400 text-sm"></i>
+                                    <div class="text-xs text-gray-300 mt-1">24hr Response</div>
+                                </div>
+                                <div class="bg-gray-900 p-2 rounded border border-gray-600">
+                                    <i class="fas fa-shield-alt text-yellow-400 text-sm"></i>
+                                    <div class="text-xs text-gray-300 mt-1">Secure & Private</div>
+                                </div>
+                                <div class="bg-gray-900 p-2 rounded border border-gray-600">
+                                    <i class="fas fa-handshake text-yellow-400 text-sm"></i>
+                                    <div class="text-xs text-gray-300 mt-1">Professional</div>
                                 </div>
                             </div>
                         </div>

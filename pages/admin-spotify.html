@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Integration - Klass Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="../src/spotify-integration.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'haiti-red': '#D71518',
+                        'haiti-blue': '#00209F',
+                        'gold': '#FFD700',
+                    },
+                    fontFamily: {
+                        'display': ['Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .input-field { @apply w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:border-yellow-400 focus:outline-none text-white placeholder-gray-400; }
+        .btn-primary { @apply bg-yellow-400 text-black px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition-colors; }
+        .btn-secondary { @apply bg-gray-700 text-white px-6 py-2 rounded-lg font-semibold hover:bg-gray-600 transition-colors; }
+        .btn-danger { @apply bg-red-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-red-500 transition-colors; }
+    </style>
+</head>
+<body class="bg-black text-white" x-data="spotifyAdmin()" x-init="init()">
+    <!-- Header -->
+    <div class="bg-gray-900 border-b border-gray-700 px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <a href="admin-dashboard.html" class="text-gray-400 hover:text-white mr-4">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h1 class="text-2xl font-display font-bold text-yellow-400">Spotify Integration</h1>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span :class="connectionStatus === 'connected' ? 'bg-green-500' : connectionStatus === 'error' ? 'bg-red-500' : 'bg-yellow-500'" 
+                      class="w-3 h-3 rounded-full"></span>
+                <span class="text-sm" x-text="connectionStatus === 'connected' ? 'Connected' : connectionStatus === 'error' ? 'Error' : 'Connecting...'"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto p-6">
+        <!-- Setup Section -->
+        <div class="mb-8">
+            <div class="bg-gray-900 rounded-lg border border-gray-700 p-6">
+                <h2 class="text-xl font-bold text-yellow-400 mb-4">Spotify API Setup</h2>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-yellow-400 mb-2">Client ID</label>
+                        <input type="text" x-model="credentials.clientId" class="input-field" placeholder="Your Spotify Client ID">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-yellow-400 mb-2">Client Secret</label>
+                        <input type="password" x-model="credentials.clientSecret" class="input-field" placeholder="Your Spotify Client Secret">
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4 mb-6">
+                    <button @click="testConnection()" :disabled="testing" class="btn-primary">
+                        <span x-show="!testing">Test Connection</span>
+                        <span x-show="testing"><i class="fas fa-spinner fa-spin mr-2"></i>Testing...</span>
+                    </button>
+                    <button @click="saveCredentials()" class="btn-secondary">Save Credentials</button>
+                </div>
+
+                <!-- Setup Instructions -->
+                <div class="bg-gray-800 p-4 rounded-lg">
+                    <h3 class="font-bold text-yellow-400 mb-2">Setup Instructions:</h3>
+                    <ol class="text-sm text-gray-300 space-y-1 list-decimal list-inside">
+                        <li>Go to <a href="https://developer.spotify.com/dashboard" target="_blank" class="text-blue-400 hover:text-blue-300">Spotify Developer Dashboard</a></li>
+                        <li>Create a new app for your website</li>
+                        <li>Copy the Client ID and Client Secret</li>
+                        <li>Add your website domain to the app settings</li>
+                        <li>Paste the credentials above and test the connection</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search & Sync Section -->
+        <div class="mb-8">
+            <div class="bg-gray-900 rounded-lg border border-gray-700 p-6">
+                <h2 class="text-xl font-bold text-yellow-400 mb-4">Artist Search & Sync</h2>
+                
+                <div class="flex space-x-4 mb-6">
+                    <input type="text" x-model="searchQuery" class="input-field flex-1" placeholder="Search for Klass or other artist..." @keyup.enter="searchArtist()">
+                    <button @click="searchArtist()" :disabled="searching" class="btn-primary">
+                        <span x-show="!searching">Search</span>
+                        <span x-show="searching"><i class="fas fa-spinner fa-spin mr-2"></i>Searching...</span>
+                    </button>
+                </div>
+
+                <!-- Search Results -->
+                <div x-show="searchResults.length > 0" class="mb-6">
+                    <h3 class="font-bold text-yellow-400 mb-4">Search Results:</h3>
+                    <div class="space-y-3">
+                        <template x-for="artist in searchResults" :key="artist.id">
+                            <div class="bg-gray-800 p-4 rounded-lg flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img :src="artist.images?.[0]?.url || '/assets/default-artist.jpg'" 
+                                         :alt="artist.name" 
+                                         class="w-16 h-16 rounded-lg object-cover mr-4">
+                                    <div>
+                                        <h4 class="font-bold text-white" x-text="artist.name"></h4>
+                                        <p class="text-gray-400 text-sm" x-text="artist.followers?.total?.toLocaleString() + ' followers'"></p>
+                                        <p class="text-gray-500 text-xs" x-text="artist.genres?.join(', ')"></p>
+                                    </div>
+                                </div>
+                                <button @click="selectArtist(artist)" class="btn-primary">Select</button>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Selected Artist -->
+                <div x-show="selectedArtist" class="mb-6">
+                    <h3 class="font-bold text-yellow-400 mb-4">Selected Artist:</h3>
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <img :src="selectedArtist?.images?.[0]?.url" 
+                                 :alt="selectedArtist?.name" 
+                                 class="w-20 h-20 rounded-lg object-cover mr-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-white" x-text="selectedArtist?.name"></h4>
+                                <p class="text-gray-400" x-text="selectedArtist?.followers?.total?.toLocaleString() + ' followers'"></p>
+                                <p class="text-gray-500 text-sm" x-text="selectedArtist?.genres?.join(', ')"></p>
+                            </div>
+                        </div>
+                        <button @click="syncArtistData()" :disabled="syncing" class="btn-primary">
+                            <span x-show="!syncing">Sync All Data</span>
+                            <span x-show="syncing"><i class="fas fa-spinner fa-spin mr-2"></i>Syncing...</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Data Preview -->
+        <div x-show="spotifyData">
+            <div class="bg-gray-900 rounded-lg border border-gray-700 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-yellow-400">Current Spotify Data</h2>
+                    <div class="flex space-x-2">
+                        <button @click="refreshData()" :disabled="refreshing" class="btn-secondary">
+                            <span x-show="!refreshing">Refresh</span>
+                            <span x-show="refreshing"><i class="fas fa-spinner fa-spin mr-2"></i>Refreshing...</span>
+                        </button>
+                        <button @click="clearCache()" class="btn-danger">Clear Cache</button>
+                    </div>
+                </div>
+
+                <!-- Artist Info -->
+                <div x-show="spotifyData?.artist" class="mb-6">
+                    <h3 class="font-bold text-yellow-400 mb-3">Artist Information:</h3>
+                    <div class="bg-gray-800 p-4 rounded-lg grid md:grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white" x-text="spotifyData.artist.followers?.total?.toLocaleString()"></div>
+                            <div class="text-gray-400 text-sm">Followers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white" x-text="spotifyData.artist.popularity"></div>
+                            <div class="text-gray-400 text-sm">Popularity</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white" x-text="spotifyData.albums?.length || 0"></div>
+                            <div class="text-gray-400 text-sm">Albums</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Albums Preview -->
+                <div x-show="spotifyData?.albums?.length > 0" class="mb-6">
+                    <h3 class="font-bold text-yellow-400 mb-3">Albums:</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                        <template x-for="album in spotifyData.albums.slice(0, 12)" :key="album.id">
+                            <div class="bg-gray-800 rounded-lg overflow-hidden">
+                                <img :src="album.images?.[0]?.url" :alt="album.name" class="w-full aspect-square object-cover">
+                                <div class="p-2">
+                                    <div class="text-sm font-medium text-white truncate" x-text="album.name"></div>
+                                    <div class="text-xs text-gray-400" x-text="album.release_date?.split('-')[0]"></div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Top Tracks Preview -->
+                <div x-show="spotifyData?.topTracks?.length > 0">
+                    <h3 class="font-bold text-yellow-400 mb-3">Top Tracks:</h3>
+                    <div class="bg-gray-800 rounded-lg divide-y divide-gray-700">
+                        <template x-for="(track, index) in spotifyData.topTracks.slice(0, 5)" :key="track.id">
+                            <div class="p-4 flex items-center space-x-4">
+                                <div class="text-yellow-400 font-bold w-6" x-text="index + 1"></div>
+                                <img :src="track.album?.images?.[0]?.url" :alt="track.name" class="w-12 h-12 rounded object-cover">
+                                <div class="flex-1">
+                                    <div class="font-medium text-white" x-text="track.name"></div>
+                                    <div class="text-sm text-gray-400" x-text="track.album?.name"></div>
+                                </div>
+                                <div class="text-gray-400 text-sm" x-text="Math.floor(track.duration_ms / 60000) + ':' + ((track.duration_ms % 60000) / 1000).toFixed(0).padStart(2, '0')"></div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Last Updated -->
+                <div class="mt-4 text-center text-gray-500 text-sm">
+                    Last updated: <span x-text="new Date(spotifyData?.lastUpdated || Date.now()).toLocaleString()"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function spotifyAdmin() {
+            return {
+                credentials: {
+                    clientId: '',
+                    clientSecret: ''
+                },
+                connectionStatus: 'disconnected',
+                testing: false,
+                searching: false,
+                syncing: false,
+                refreshing: false,
+                searchQuery: 'Klass',
+                searchResults: [],
+                selectedArtist: null,
+                spotifyData: null,
+                spotify: null,
+
+                init() {
+                    // Load saved credentials
+                    const saved = localStorage.getItem('spotifyCredentials');
+                    if (saved) {
+                        this.credentials = JSON.parse(saved);
+                    }
+
+                    // Load current data
+                    this.loadCurrentData();
+                },
+
+                loadCurrentData() {
+                    const cached = localStorage.getItem('klassSpotifyData');
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+                        this.spotifyData = parsed.data;
+                    }
+                },
+
+                async testConnection() {
+                    this.testing = true;
+                    try {
+                        this.spotify = new SpotifyAPI();
+                        this.spotify.clientId = this.credentials.clientId;
+                        this.spotify.clientSecret = this.credentials.clientSecret;
+
+                        const token = await this.spotify.getAccessToken();
+                        if (token) {
+                            this.connectionStatus = 'connected';
+                            alert('✅ Connection successful! Spotify API is working.');
+                        } else {
+                            throw new Error('No token received');
+                        }
+                    } catch (error) {
+                        this.connectionStatus = 'error';
+                        alert('❌ Connection failed: ' + error.message);
+                    }
+                    this.testing = false;
+                },
+
+                saveCredentials() {
+                    localStorage.setItem('spotifyCredentials', JSON.stringify(this.credentials));
+                    alert('✅ Credentials saved!');
+                },
+
+                async searchArtist() {
+                    if (!this.spotify) {
+                        alert('Please test connection first!');
+                        return;
+                    }
+
+                    this.searching = true;
+                    try {
+                        const response = await this.spotify.searchArtist(this.searchQuery);
+                        if (response) {
+                            // Get multiple results for selection
+                            const token = await this.spotify.getAccessToken();
+                            const searchResponse = await fetch(
+                                `${this.spotify.baseURL}/search?q=${encodeURIComponent(this.searchQuery)}&type=artist&limit=10`,
+                                { headers: { 'Authorization': `Bearer ${token}` } }
+                            );
+                            const data = await searchResponse.json();
+                            this.searchResults = data.artists.items;
+                        }
+                    } catch (error) {
+                        alert('Search failed: ' + error.message);
+                    }
+                    this.searching = false;
+                },
+
+                selectArtist(artist) {
+                    this.selectedArtist = artist;
+                    this.searchResults = [];
+                },
+
+                async syncArtistData() {
+                    if (!this.selectedArtist) return;
+
+                    this.syncing = true;
+                    try {
+                        // Get complete artist data
+                        const [artistInfo, albums, topTracks] = await Promise.all([
+                            this.spotify.getArtistInfo(this.selectedArtist.id),
+                            this.spotify.getArtistAlbums(this.selectedArtist.id),
+                            this.spotify.getArtistTopTracks(this.selectedArtist.id)
+                        ]);
+
+                        // Get track details for each album
+                        const albumsWithTracks = await Promise.all(
+                            albums.items.map(async (album) => {
+                                const tracks = await this.spotify.getAlbumTracks(album.id);
+                                return { ...album, tracks: tracks.items };
+                            })
+                        );
+
+                        const completeData = {
+                            artist: artistInfo,
+                            albums: albumsWithTracks,
+                            topTracks: topTracks.tracks,
+                            lastUpdated: new Date().toISOString()
+                        };
+
+                        // Save to localStorage
+                        localStorage.setItem('klassSpotifyData', JSON.stringify({
+                            data: completeData,
+                            timestamp: Date.now()
+                        }));
+
+                        this.spotifyData = completeData;
+                        alert('✅ Artist data synced successfully!');
+
+                    } catch (error) {
+                        alert('Sync failed: ' + error.message);
+                    }
+                    this.syncing = false;
+                },
+
+                async refreshData() {
+                    if (!this.spotifyData?.artist?.id) {
+                        alert('No artist data to refresh. Please sync first.');
+                        return;
+                    }
+
+                    this.refreshing = true;
+                    try {
+                        await this.syncArtistData();
+                    } catch (error) {
+                        alert('Refresh failed: ' + error.message);
+                    }
+                    this.refreshing = false;
+                },
+
+                clearCache() {
+                    if (confirm('Are you sure you want to clear all cached Spotify data?')) {
+                        localStorage.removeItem('klassSpotifyData');
+                        this.spotifyData = null;
+                        alert('✅ Cache cleared!');
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
